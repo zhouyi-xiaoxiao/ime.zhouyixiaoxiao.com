@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ime.zhouyixiaoxiao.com; font-src 'self'; connect-src 'self' https://stats.zhouyixiaoxiao.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<title>认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制 · 周易潇潇</title>
+<meta name="description" content="当用户忘切键盘布局或省去输入法选字，落入大模型的文字分为无损双射与有损同音两类信道。一项覆盖 64,800 次预注册实验、29 种语言双侧表征锁死机制、亚毫秒有限轨道复原与 42 条 Lean 4 形式化定理的研究导读与在线键位转换器。">
+<meta name="keywords" content="键盘布局错位,输入法信道,子词分词器,双侧表征锁死,大模型多语言鲁棒性,稠密检索崩溃,有限轨道复原,Lean 4形式化证明,周易潇潇,Xiaoxiao Zhouyi,keyboard layout mismatch,IME channel,subword tokenization">
+<meta name="author" content="周易潇潇 (Xiaoxiao Zhouyi)">
+<link rel="canonical" href="https://ime.zhouyixiaoxiao.com/zh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ime.zhouyixiaoxiao.com/zh/">
+<link rel="alternate" hreflang="en" href="https://ime.zhouyixiaoxiao.com/">
+<link rel="alternate" hreflang="x-default" href="https://ime.zhouyixiaoxiao.com/zh/">
+<link rel="alternate" type="text/plain" href="https://ime.zhouyixiaoxiao.com/llms.txt" title="llms.txt (AI / GEO Summary)">
+<link rel="alternate" type="text/plain" href="https://ime.zhouyixiaoxiao.com/llms-full.txt" title="llms-full.txt (Full Technical Briefing)">
+<link rel="alternate" type="application/json" href="https://ime.zhouyixiaoxiao.com/zh/facts.json" title="Structured Research Facts (JSON)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="周易潇潇 · 键盘信道与表征机制研究">
+<meta property="og:title" content="认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制 · 周易潇潇">
+<meta property="og:description" content="一比特没丢的错位文字为何把大模型和稠密检索器锁在词表门外？覆盖 64,800 次预注册对照、29 语种双侧表征锁死、亚毫秒前置复原（0.8B 反超裸 35B）与 42 条 Lean 4 定理的完整中文导读与在线转换器。">
+<meta property="og:url" content="https://ime.zhouyixiaoxiao.com/zh/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://ime.zhouyixiaoxiao.com/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="认识键位，却读不懂错位：无损物理键位错位（привет ↔ ghbdtn）与有损拼音（beizi → 杯子/被子/辈子）及三大实测发现">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaoxiaozhouyi">
+<meta name="twitter:creator" content="@xiaoxiaozhouyi">
+<meta name="twitter:title" content="认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制 · 周易潇潇">
+<meta name="twitter:description" content="覆盖 64,800 次预注册实验、29 语种双侧表征锁死机制、亚毫秒有限轨道复原与 42 条 Lean 4 机器校验定理的研究导读与在线多语种物理键位转换器。">
+<meta name="twitter:image" content="https://ime.zhouyixiaoxiao.com/og-zh.png">
+<link rel="icon" href="assets/img/seal-name.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/theme.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://zhouyixiaoxiao.com/#person",
+      "name": "周易潇潇",
+      "alternateName": ["Xiaoxiao Zhouyi", "Zhouyi Xiaoxiao"],
+      "url": "https://zhouyixiaoxiao.com/zh/",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Bristol",
+        "department": "School of Engineering Mathematics and Technology (SEMT)"
+      },
+      "sameAs": [
+        "https://zhouyixiaoxiao.com/",
+        "https://www.linkedin.com/in/zhouyixiaoxiao/",
+        "https://github.com/zhouyi-xiaoxiao",
+        "https://x.com/xiaoxiaozhouyi",
+        "https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ime.zhouyixiaoxiao.com/#website",
+      "name": "键盘信道与输入法前置文本研究 · 周易潇潇",
+      "url": "https://ime.zhouyixiaoxiao.com/",
+      "inLanguage": ["zh-Hans", "en"],
+      "publisher": { "@id": "https://zhouyixiaoxiao.com/#person" }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://ime.zhouyixiaoxiao.com/zh/#study",
+      "headline": "认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制",
+      "description": "系统研究输入法之前的两类文本信道：无损物理键盘布局双射（条件熵 0 bit）与有损无声调罗马化投影（受 1/m Fano 上界约束）。通过 64,800 次预注册实验、29 语种分词跨度回归、单字符强拆反事实证伪与 9 模型白盒隐藏态几何揭示「双侧表征锁死」机制，并提出亚毫秒零训练有限轨道前置复原器与 42 条 Lean 4 形式化定理。",
+      "inLanguage": "zh-Hans",
+      "dateModified": "2026-12-11",
+      "url": "https://ime.zhouyixiaoxiao.com/zh/",
+      "image": "https://ime.zhouyixiaoxiao.com/og-zh.png",
+      "author": { "@id": "https://zhouyixiaoxiao.com/#person" },
+      "isPartOf": { "@id": "https://ime.zhouyixiaoxiao.com/#website" },
+      "about": [
+        "键盘布局错位 (Keyboard-Layout Mismatch)",
+        "输入法编辑器信道 (Input Method Editor Channel)",
+        "子词分词器与双侧表征锁死 (Subword Tokenization & Two-Sided Representation Lock)",
+        "多语言稠密检索鲁棒性 (Multilingual Dense Retrieval Robustness)",
+        "Lean 4 交互式定理证明 (Lean 4 Formal Verification)"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ime.zhouyixiaoxiao.com/zh/#faq-schema",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "忘记切换键盘布局打出的错位文字和无声调拼音有什么本质区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "物理键位错位（如俄语 привет 在美式 QWERTY 键盘上打出 ghbdtn）在绝大多数操作系统键盘布局下是严格的一对一双射，条件熵为 0 比特，信息分毫未丢；而无声调拼音（如 beizi 对应杯子、被子、辈子）是多对一有损投影，脱离语境时任何解码器的准确率均受 1/m 的 Fano 信息论上界约束。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果直接在提示词里告诉大模型错位规则、甚至附上完整键位对照表，它能读懂吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在 64,800 次预注册实验中，关闭长链推理时明确告知布局仅提升 +3.0 个百分点，附上完整逐键映射对照表也仅提升 +2.8 个百分点。开启长链推理虽可追回 +15.8 个百分点，但推理 Token 几何平均膨胀 67.08 倍，且部分顶级闭源模型会将 27.1% 至 61.2% 的正常错位文本误判为密文越狱攻击而拒答。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么把错位文本拆成单字符或使用无词表的字节级模型依然无法解决问题？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这就是研究所揭示的「双侧表征锁死」：错位一侧把字母锁进错误的 ASCII 二元组合并；而单字符强拆一侧则拆毁了现代大模型赖以提取词义的多字符子词组合嵌入（将正常原生母语拆成单字符反令准确率暴跌 -21.5 个百分点）。即使在无固定词表的字节潜变量模型 Bolmo-1B 上，错位句与原句的深层表征配对检索率 Retrieval@1 也仅有 10.0%。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "亚毫秒有限轨道前置复原是如何在保证零误伤的前提下实现跨数量级性能反超的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "由于操作系统物理键位总数仅几十种，前置复原器在进入分词器前并行评估候选逆映射轨道的字符三元语法似然比与文字脚本一致性，并对超短输入做会话级多轮池化。单核 CPU 中位耗时仅 3.3 微秒（不足 1 毫秒），在 142,438 段自然语料与 30,000 条代码负样本上保持 0 误改，使 0.8B/2B/4B 轻量模型准确率（40.42%–56.25%）反超裸跑错位文本的 35B 旗舰（25.42%），并将 BGE-M3 多语言检索 Recall@10 从 4.02% 恢复至 94.56%。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="/assets/zy-stats.js" data-mode="cookieless" data-site="ime.zhouyixiaoxiao.com" data-track-sections="true"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<svg class="prog-bar js-only" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+  <rect id="prog-rect" x="0" y="0" width="0" height="2" fill="currentColor"></rect>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand-group">
+      <a class="seal-link" href="https://zhouyixiaoxiao.com/zh/" aria-label="周易潇潇个人主页">
+        <img class="seal-img" src="assets/img/seal-name.svg" alt="" width="28" height="28">
+        <span>周易潇潇</span>
+      </a>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <a class="brand-sub" href="#top">
+        <span class="brand-key" aria-hidden="true"><span class="bk-t">g</span><span class="bk-m" lang="ru">п</span></span>
+        <span>键盘信道与表征机制</span>
+      </a>
+    </div>
+    <nav class="nav" aria-label="页面章节">
+      <a href="#try"><span class="nav-s">试试</span><span class="nav-l">亲手试试</span></a>
+      <a href="#act1"><span class="nav-s">对照</span><span class="nav-l">六万次对照</span></a>
+      <a href="#act2"><span class="nav-s">机制</span><span class="nav-l">双侧表征锁死</span></a>
+      <a href="#act3"><span class="nav-s">复原</span><span class="nav-l">亚毫秒复原</span></a>
+      <a href="#scope"><span class="nav-s">边界</span><span class="nav-l">边界与形式化</span></a>
+    </nav>
+    <a class="lang-link" href="/" lang="en" hreflang="en" title="Early English exploratory pilot (Nov 2026)">EN</a>
+    <button type="button" class="theme-btn js-only" id="theme-btn" aria-label="外观主题：跟随系统">
+      <span class="theme-ico" aria-hidden="true"></span><span class="theme-txt" id="theme-txt">跟随系统</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ 序幕：核心悖论 -->
+<section id="top" class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="kicker">
+      <span class="kicker-pill">研究项目导读</span>
+      <span>周易潇潇 · 输入法之前的文字信道、分词几何与确定性复原</span>
+    </p>
+    <h1 id="hero-h" class="hero-title">
+      <span class="nw">认识键位，</span><span class="nw">却读不懂错位。</span>
+    </h1>
+    <p class="hero-sub">
+      在多语种日常输入里，文字抵达大模型之前常会少走一步：有时是<strong>忘了切换键盘布局</strong>，盲打出一串看似乱码的错位字符；有时是<strong>干脆省掉输入法选字</strong>，直接敲进无声调拼音。这两件事表面上都像「拼写噪音」，但在信息论与大模型内部表征里，它们属于性质截然相反的两条信道。
+    </p>
+
+    <div class="hero-grid">
+      <!-- 左卡：无损双射 -->
+      <article class="contrast-card is-lossless" aria-labelledby="cc1-h">
+        <div>
+          <p class="cc-tag">
+            <span>第一类信道 · 物理键位错位（无损双射）</span>
+            <span class="cc-badge">H(X | Y) = 0 bit</span>
+          </p>
+          <h2 id="cc1-h" class="cc-head"><span class="nw">一比特没丢，</span>大模型却被锁在<span class="nw">词表门外。</span></h2>
+          <div class="ex-flow" aria-label="俄语错位按键示例">
+            <div class="ex-keys-col">
+              <div class="ex-keys" aria-hidden="true">
+                <span class="cap"><span class="cap-t">g</span><span class="cap-m" lang="ru">п</span></span>
+                <span class="cap"><span class="cap-t">h</span><span class="cap-m" lang="ru">р</span></span>
+                <span class="cap"><span class="cap-m" lang="ru">и</span><span class="cap-t">b</span></span>
+                <span class="cap"><span class="cap-t">d</span><span class="cap-m" lang="ru">в</span></span>
+                <span class="cap"><span class="cap-t">t</span><span class="cap-m" lang="ru">е</span></span>
+                <span class="cap"><span class="cap-t">n</span><span class="cap-m" lang="ru">т</span></span>
+              </div>
+              <p class="ex-lab"><span class="lab-typed">落入电脑</span> 美式 QWERTY：<code>ghbdtn</code></p>
+            </div>
+            <span class="ex-arrow-txt" aria-hidden="true">⇄</span>
+            <div class="ex-target">
+              <span class="ex-word-big" lang="ru">привет</span>
+              <p class="ex-lab"><span class="lab-meant">本意输入</span> 俄语 ЙЦУКЕН <span class="gloss">（你好）</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="cc-cap">
+          <strong>数学上完全可逆。</strong>每一枚物理按键一一对应，逆映射 <code>π<sup>−1</sup></code> 唯一确定原句。有趣的是，今天几乎所有前沿大模型都「背过」这张键位表——你单独问它美式键盘的 <code>g</code> 对应俄语哪个字母，它对答如流；可一旦把整段话按错位形式喂给它，哪怕<strong>把完整逐键对照表直接贴进提示词</strong>，不开长链推理时它依然形同文盲。
+        </p>
+      </article>
+
+      <!-- 右卡：有损投影 -->
+      <article class="contrast-card is-lossy" aria-labelledby="cc2-h">
+        <div>
+          <p class="cc-tag">
+            <span>第二类信道 · 无声调罗马化输入（有损投影）</span>
+            <span class="cc-badge">上限 ≤ 1 / m</span>
+          </p>
+          <h2 id="cc2-h" class="cc-head"><span class="nw">信息真的抹掉了，</span>任何算法都<span class="nw">只能靠上下文猜。</span></h2>
+          <div class="ex-flow" aria-label="无声调拼音同音词示例">
+            <div class="ex-keys-col">
+              <div class="ex-keys" aria-hidden="true">
+                <span class="cap cap-only"><span class="cap-t">b</span></span>
+                <span class="cap cap-only"><span class="cap-t">e</span></span>
+                <span class="cap cap-only"><span class="cap-t">i</span></span>
+                <span class="cap cap-only"><span class="cap-t">z</span></span>
+                <span class="cap cap-only"><span class="cap-t">i</span></span>
+              </div>
+              <p class="ex-lab"><span class="lab-typed">未选字直出</span> 无声调拼音：<code>beizi</code></p>
+            </div>
+            <span class="ex-arrow-txt" aria-hidden="true">→</span>
+            <div class="ex-target">
+              <div class="homophone-pills">
+                <span class="hpill"><b lang="zh-Hans">杯子</b><span>bēizi</span></span>
+                <span class="hpill"><b lang="zh-Hans">被子</b><span>bèizi</span></span>
+                <span class="hpill"><b lang="zh-Hans">辈子</b><span>bèizi</span></span>
+              </div>
+              <p class="ex-lab">同一同音纤维（<i>m</i> = 3），字符本身不含消歧信息</p>
+            </div>
+          </div>
+        </div>
+        <p class="cc-cap">
+          <strong>信息论上不可逆。</strong>省去声调与选字是 <i>m</i> 对 1 的多对一映射。当上下文不足以锁死词义时，连贝叶斯最优分类器的准确率也被 Fano 不等式严格钉死在 <code>1 / m</code> 上界之内——这不是模型能力缺陷，而是信道本身的熵损。把这两条信道放在同一套实验框架里对照，才能分清<strong>哪些失败属于模型架构盲区，哪些属于物理极限</strong>。
+        </p>
+      </article>
+    </div>
+
+    <!-- 三组核心数字 -->
+    <div class="hero-metrics" aria-label="三组核心实测发现">
+      <div class="hm-item is-typed">
+        <span class="hm-big c-typed">-39.5 pp</span>
+        <span class="hm-txt"><strong>跨语种阅读准确率断崖下跌</strong>（95% 置信区间 <code>[-42.8, -35.9]</code>）：在 <code>64,800</code> 次预注册调用中，无损键盘错位让主流大模型跌至字母表面重叠地板（<code>34.8%</code>）附近；即使在纯拉丁字母内部将<strong>英语双手右移一键</strong>，准确率也从 <code>98.0%</code> 暴跌至 <code>38.0%</code>。</span>
+      </div>
+      <div class="hm-item is-told">
+        <span class="hm-big c-told">+2.8 pp / 67.1×</span>
+        <span class="hm-txt"><strong>给全套键位表也救不活单次前向</strong>：不开启推理时，给出完整逐键对照表仅回升 <code>+2.8 pp</code>；开启长链推理虽能追回 <code>+15.8 pp</code>，却要付出几何平均 <strong>67.08 倍</strong>的推理 Token 膨胀，且前沿闭源模型会把 <code>27.1%–61.2%</code> 的正常错位文本误判为「密文攻击」直接拒答。</span>
+      </div>
+      <div class="hm-item">
+        <span class="hm-big c-rest">96.8% → 4.0% → 94.6%</span>
+        <span class="hm-txt"><strong>从检索全盲到亚毫秒无损复原</strong>：错位查询让多语言稠密检索（<code>BGE-M3</code> <code>Recall@10</code>）从 <code>96.83%</code> 崩塌至 <code>4.02%</code>。而在分词器之前挂上一层零训练、耗时 <strong>&lt;1 毫秒</strong>的有限轨道前置复原，不仅让检索回到 <code>94.56%</code>，更让 <code>0.8B</code> 小模型反超裸跑 <code>35B</code> 大模型，并在 <code>172,438</code> 条负样本上保持 <strong>0 误伤</strong>。</span>
+      </div>
+    </div>
+
+    <div class="jump-row">
+      <a class="jump-btn primary" href="#try" data-zy-track="btn:hero-try">亲手试试多语种键位转换 ↓</a>
+      <a class="jump-btn" href="#act1">看 64,800 次实验设计</a>
+      <a class="jump-btn" href="#act2">为什么拆成单字符也没用？</a>
+      <a class="jump-btn" href="#act3">亚毫秒前置复原与 211 万轮实测</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 互动区：浏览器内物理键位转换器 -->
+<section id="try" class="sec" aria-labelledby="try-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">试</span> <span>交互体验 · 浏览器本地运行</span></p>
+      <h2 id="try-h">同一串物理按键，<span class="nw">落在两张键盘上</span></h2>
+      <p class="lede">
+        点选下方任意语种，或直接在输入框里打字。转换器读取操作系统标准 <code>xkeyboard-config</code> 物理键位表（涵盖西里尔、希伯来、阿拉伯、亚美尼亚、希腊、韩语二套式字母自动机及英语错位等 70 组映射），实时展示「忘切输入法」打出的字符串及其精确逆变换。所有运算均在当前浏览器页面内完成，不向任何服务器发送输入文本。
+      </p>
+    </div>
+
+    <div class="quick-pairs js-only" role="group" aria-label="常用错位键位快捷切换">
+      <button type="button" class="qp-btn is-on" data-pair="ru>us" aria-pressed="true" data-zy-track="lab:pair-ru">俄语 → 美式 <span class="qp-sample">привет ↔ ghbdtn</span></button>
+      <button type="button" class="qp-btn" data-pair="us_shr>us" aria-pressed="false" data-zy-track="lab:pair-enshr">英语右移一键 <span class="qp-sample">Golf ↔ Hp;g</span></button>
+      <button type="button" class="qp-btn" data-pair="ko>us" aria-pressed="false" data-zy-track="lab:pair-ko">韩语二套式 → 美式 <span class="qp-sample">안녕 ↔ dkssud</span></button>
+      <button type="button" class="qp-btn" data-pair="il>us" aria-pressed="false" data-zy-track="lab:pair-il">希伯来语 → 美式</button>
+      <button type="button" class="qp-btn" data-pair="ara>us" aria-pressed="false" data-zy-track="lab:pair-ara">阿拉伯语 → 美式</button>
+      <button type="button" class="qp-btn" data-pair="am>us" aria-pressed="false" data-zy-track="lab:pair-am">亚美尼亚语 → 美式</button>
+      <button type="button" class="qp-btn" data-pair="gr>us" aria-pressed="false" data-zy-track="lab:pair-gr">希腊语 → 美式</button>
+      <button type="button" class="qp-btn" data-pair="de>us" aria-pressed="false" data-zy-track="lab:pair-de">德语 QWERTZ → 美式</button>
+    </div>
+
+    <noscript><p class="small">交互式键位转换器需要启用 JavaScript；下方的全部研究发现、机制分析与数据表格均为纯静态正文，可直接阅读。</p></noscript>
+
+    <div class="conv-box js-only" id="conv">
+      <div class="conv-row">
+        <label class="field">
+          <span class="field-lbl">选择物理键位对（本想输入的布局 → 电脑实际激活的布局）</span>
+          <select id="pair" aria-describedby="conv-pairnote"></select>
+        </label>
+        <div class="seggroup" role="group" aria-label="转换方向">
+          <button type="button" class="seg" id="dir-type" aria-pressed="true">正向：模拟忘切输入法</button>
+          <button type="button" class="seg" id="dir-decode" aria-pressed="false">反向：逆映射精确复原</button>
+        </div>
+      </div>
+      <p class="small conv-note" id="conv-pairnote"></p>
+
+      <div class="io">
+        <div class="io-in">
+          <label for="conv-in" class="io-lbl" id="in-lbl">本想输入的原文</label>
+          <textarea id="conv-in" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+        </div>
+        <div class="io-out">
+          <span class="io-lbl" id="out-lbl">错位直出结果</span>
+          <output id="conv-out" for="conv-in" aria-labelledby="out-lbl"></output>
+          <p class="io-meta" id="conv-meta"></p>
+        </div>
+      </div>
+
+      <div class="presets" id="presets" role="group" aria-label="示例语句（点击填入）"></div>
+
+      <div class="kbd-wrap">
+        <div class="kbd-head">
+          <p class="kbd-key" id="kbd-legend"></p>
+          <button type="button" class="seg" id="kbd-shift" aria-pressed="false">按住 Shift</button>
+        </div>
+        <div class="kbd" id="kbd" role="group" aria-label="双刻物理键位对照图"></div>
+      </div>
+      <p class="small" id="conv-source"></p>
+    </div>
+
+    <div class="lossy-strip">
+      <h3>对照：当输入方式真的抹掉了信息（有损同音簇）</h3>
+      <p class="small">
+        与上方可精确求逆的物理键位错位不同，下面五组无声调拼音各自对应多个高频现代汉语双音节词（最末一组 <code>jianpan</code> 为单候选对照词）。脱离具体语境时，字符本身没有任何比特能区分它们：
+      </p>
+      <div class="lossy-grid">
+        <div class="lc">
+          <p class="lc-typed"><span class="typed-txt">beizi</span><span class="lc-n">3 个高频词</span></p>
+          <ul>
+            <li><span class="lw" lang="zh-Hans">杯子</span> <span class="toned">bēizi</span> <span class="gloss">饮具</span></li>
+            <li><span class="lw" lang="zh-Hans">被子</span> <span class="toned">bèizi</span> <span class="gloss">寝具</span></li>
+            <li><span class="lw" lang="zh-Hans">辈子</span> <span class="toned">bèizi</span> <span class="gloss">一生</span></li>
+          </ul>
+        </div>
+        <div class="lc">
+          <p class="lc-typed"><span class="typed-txt">daikuan</span><span class="lc-n">2 个高频词</span></p>
+          <ul>
+            <li><span class="lw" lang="zh-Hans">贷款</span> <span class="toned">dàikuǎn</span> <span class="gloss">金融借贷</span></li>
+            <li><span class="lw" lang="zh-Hans">带宽</span> <span class="toned">dàikuān</span> <span class="gloss">通信速率</span></li>
+          </ul>
+        </div>
+        <div class="lc">
+          <p class="lc-typed"><span class="typed-txt">shuimian</span><span class="lc-n">2 个高频词</span></p>
+          <ul>
+            <li><span class="lw" lang="zh-Hans">睡眠</span> <span class="toned">shuìmián</span> <span class="gloss">生理休息</span></li>
+            <li><span class="lw" lang="zh-Hans">水面</span> <span class="toned">shuǐmiàn</span> <span class="gloss">江河表层</span></li>
+          </ul>
+        </div>
+        <div class="lc">
+          <p class="lc-typed"><span class="typed-txt">guomin</span><span class="lc-n">2 个高频词</span></p>
+          <ul>
+            <li><span class="lw" lang="zh-Hans">国民</span> <span class="toned">guómín</span> <span class="gloss">本国公民</span></li>
+            <li><span class="lw" lang="zh-Hans">过敏</span> <span class="toned">guòmǐn</span> <span class="gloss">免疫反应</span></li>
+          </ul>
+        </div>
+        <div class="lc">
+          <p class="lc-typed"><span class="typed-txt">zifu</span><span class="lc-n">2 个高频词</span></p>
+          <ul>
+            <li><span class="lw" lang="zh-Hans">字符</span> <span class="toned">zìfú</span> <span class="gloss">文本符号</span></li>
+            <li><span class="lw" lang="zh-Hans">自负</span> <span class="toned">zìfù</span> <span class="gloss">自高自大</span></li>
+          </ul>
+        </div>
+        <div class="lc">
+          <p class="lc-typed"><span class="typed-txt">jianpan</span><span class="lc-n">唯一高频词（对照）</span></p>
+          <ul>
+            <li><span class="lw" lang="zh-Hans">键盘</span> <span class="toned">jiànpán</span> <span class="gloss">输入设备</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 第一幕：64,800 次预注册析因实验 -->
+<section id="act1" class="sec" aria-labelledby="act1-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">壹</span> <span>第一幕 · 现象与归因排除（64,800 次预注册调用）</span></p>
+      <h2 id="act1-h"><span class="nw">「认识键表，</span><span class="nw">却用不起来」</span></h2>
+      <p class="sec-lead">
+        大模型读不懂错位文本，到底是因为「没猜到用户忘切了输入法」，还是因为「就算把标准答案的钥匙交到它手里，它的前向传播也拧不动这把锁」？
+      </p>
+    </div>
+
+    <p>
+      为了把这个问题彻底拆清，第一阶段实验预先冻结了统计分析计划与随机种子，在 <code>9</code> 个主流闭源大模型（组成 <code>13</code> 组推理开关配置，含 <code>5</code> 组同模型推理开/关严格配对）与 <code>4</code> 种跨文字体系的真实物理键位对（俄语、希伯来语、亚美尼亚语、阿拉伯语误落在美式 QWERTY 键盘）上，沿着一条<strong>逐步递进的线索阶梯</strong>完成了 <code>64,800 / 64,800</code> 次零缺失调用：
+    </p>
+
+    <div class="cards-3">
+      <article class="info-card">
+        <p class="ic-kicker">线索阶梯 · C1 与 C3</p>
+        <p class="ic-stat">+3.0 pp / +2.8 pp</p>
+        <h3 class="ic-title">给齐整张键位表，单次前向依然失灵</h3>
+        <p class="ic-body">
+          在关闭长链推理的配置下，明确在提示词里点破「这是哪种语言误落在哪张键盘上」（<code>C1</code>），准确率仅微升 <strong>+3.0 pp</strong>（<i>p</i> = 0.003）；再进一步把<strong>完整的逐键映射对照表</strong>直接写进上下文（<code>C3</code>，严格控制提示词长度），准确率也仅增加 <strong>+2.8 pp</strong>。模型明明「看得见」规则，却无法在一次前向计算里把它作用到文本上。
+        </p>
+      </article>
+
+      <article class="info-card">
+        <p class="ic-kicker">两步探针与交互探针 · S1 与 S3</p>
+        <p class="ic-stat">-44.7 pp / +14.7 pp</p>
+        <h3 class="ic-title">卡在「认字」而非「推理」，靠记忆而非查表</h3>
+        <p class="ic-body">
+          哪怕拆成两次独立调用——第一轮只让模型专心把错位文本转写回母语，第二轮再答题（<code>S1</code>）——它离真值复原仍差着 <strong>44.7 个百分点</strong>的巨大鸿沟。而在 2 × 2 正交配对探针（<code>S3</code>）里，模型对「未见过的随机双射 + 显式键表」的通用代数复合效应为 <strong>−1.2 pp</strong>（<i>p</i> = 0.31），全靠特定常见错位碎片的语料记忆交互项（<strong>+14.7 pp</strong>，<i>p</i> &lt; 0.001）。
+        </p>
+      </article>
+
+      <article class="info-card">
+        <p class="ic-kicker">测试时推理与护栏误伤 · C4</p>
+        <p class="ic-stat">67.08× / 61.2%</p>
+        <h3 class="ic-title">靠思维链暴力拼字母，还会触发密文封禁</h3>
+        <p class="ic-body">
+          开启长链推理（<code>C4</code>）确实能把模型变成一台慢速手工破译机，平均追回 <strong>+15.8 pp</strong>，但代价是输出 Token 几何平均暴涨 <strong>67.08 倍</strong>（开源推理模型在 4K–8K 上限处 <code>95%–100%</code> 耗尽截断）。更意想不到的是，2026 年末顶级闭源旗舰会把正常错位输入当成「密文越狱攻击」，触发高达 <strong>27.1%</strong>（<code>Claude Opus 5.5</code>）至 <strong>61.2%</strong>（<code>Gemini 4 Carbon High</code>）的拒答或安全拦截。
+        </p>
+      </article>
+    </div>
+
+    <figure class="fig-card" id="fig1">
+      <div class="fig-top">
+        <div>
+          <p class="fig-title">图 1 · 线索阶梯效应量与前沿旗舰「密文误判」次生灾害</p>
+          <p class="fig-sub">点击右侧按钮切换「预注册主效应森林图」与「2026 年末闭源旗舰安全误拦/预算耗尽实测」</p>
+        </div>
+        <div class="seggroup js-only" role="group" aria-label="图 1 视图切换">
+          <button type="button" class="seg" data-fig1="effects" aria-pressed="true">预注册主效应（C1–C4 / S1 / S3）</button>
+          <button type="button" class="seg" data-fig1="refusals" aria-pressed="false">闭源旗舰密文误拦与上限耗尽</button>
+        </div>
+      </div>
+      <div class="svg-wrap" id="fig1-body"></div>
+      <figcaption class="fig-cap" id="fig1-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 第二幕：双侧表征锁死机制 -->
+<section id="act2" class="sec" aria-labelledby="act2-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">贰</span> <span>第二幕 · 机制解剖与反事实证伪</span></p>
+      <h2 id="act2-h">为什么连拆成单字符也救不回来：<span class="nw">「双侧表征锁死」</span></h2>
+      <p class="sec-lead">
+        看到这里，几乎所有人的第一反应都是：「那一定是 BPE 子词分词器把错位字母合并错了——只要禁止合并、退回单字符或字节级模型，问题不就解决了吗？」我们专门设计了反事实实验去检验这个直觉，结果却把它推翻了。
+      </p>
+    </div>
+
+    <p>
+      我们在 2025–2026 年发布的 <code>16</code> 种主流现代分词器、<code>29</code> 种语言（<code>5,800</code> 次双模型平行评测）以及 <code>9</code> 个白盒开源模型（含完全无固定词表的字节潜变量架构 <code>Bolmo-1B</code>）上追踪文本从词表到深层隐藏态的完整轨迹，发现大模型实际上被困在一个<strong>进退两难的「双侧表征锁死」（Two-Sided Representation Lock）</strong>之中：
+    </p>
+
+    <div class="tok-demo" id="tok-demo">
+      <div class="fig-top">
+        <div>
+          <p class="fig-title">直观解剖：同一句话在四种切分状态下的词元边界与实测得分</p>
+          <p class="fig-sub" id="tok-note"></p>
+        </div>
+        <div class="tok-tabs js-only" role="group" aria-label="选择语种案例">
+          <button type="button" class="seg" data-tok-case="ru" aria-pressed="true">俄语错位（ru&gt;us）</button>
+          <button type="button" class="seg" data-tok-case="en" aria-pressed="false">英语右移一键（纯拉丁内对照）</button>
+          <button type="button" class="seg" data-tok-case="ko" aria-pressed="false">韩语二套式拼合（ko&gt;us）</button>
+        </div>
+      </div>
+      <div class="tok-rows" id="tok-rows"></div>
+    </div>
+
+    <div class="cards-2">
+      <article class="info-card">
+        <p class="ic-kicker">锁死的第一侧 · 错误的贪心合并</p>
+        <p class="ic-stat">r = -0.70 / -0.67</p>
+        <h3 class="ic-title">连续同源跨度坍缩，连纯英文平移一格也暴跌 60 分</h3>
+        <p class="ic-body">
+          当外文或平移后的英文落入美式键盘，子词分词器会按英文高频二元组把原本属于同一词根的字母贪心切成碎块，词元数量膨胀 <code>1.59–2.18</code> 倍。在 <code>26</code> 组严格双射语种上，<strong>连续跨度存活率（Span Survival）</strong>与准确率跌幅在两套完全独立的模型词表主干上均呈极强负相关（<code>Qwen4-35B-A3B</code>：<code>90.8% → 45.7%</code>，<i>r</i> = −0.70，<i>p</i><sub>perm</sub> = 0.0001；<code>DeepSeek-V4-Pro-9B</code>：<code>86.7% → 30.8%</code>，<i>r</i> = −0.67，<i>p</i><sub>perm</sub> = 0.0002）。最具说服力的是<strong>英语双手右移一键</strong>：输入输出全是 ASCII 拉丁字母，却同样从 <code>98.0%</code> 跌至 <code>38.0%</code>（DeepSeek 跌至 <code>18.0%</code>）。
+        </p>
+      </article>
+
+      <article class="info-card">
+        <p class="ic-kicker">锁死的第二侧 · 不可拆解的子词语义组合</p>
+        <p class="ic-stat">-4.0 pp / -21.5 pp</p>
+        <h3 class="ic-title">关掉 BPE 合并反倒更糟，连无词表字节模型也仅 10% 对齐</h3>
+        <p class="ic-body">
+          我们预设了「恢复 40% 损失即支持纯分词假说」的证伪门槛。结果：在冻结模型上<strong>直接馈入单字符 Token-ID</strong>（不插空格、仅消除错误合并），<code>Qwen3.5-2B</code> 不升反降 <strong>−4.0 pp</strong>（<i>p</i> = 0.24）；在字符间插空格强拆，更让正常<strong>原生母语文本</strong>在 <code>Qwen4-35B</code> 上直接崩塌 <strong>−21.5 pp</strong>（<i>p</i> = 4.2 × 10<sup>−9</sup>）。白盒句子表征检索更表明，连<strong>完全摒弃固定子词表、直接读取 UTF-8 字节流的 <code>Bolmo-1B</code></strong>，错位句与原句的深层表征配对率 <code>Retrieval@1</code> 也只有 <strong>10.0%</strong>——因为现代语言模型的词义理解建立在多字符子词（或动态字节块）的组合嵌入之上，退回单字符等于拆毁了它自己的语义底座。
+        </p>
+      </article>
+    </div>
+
+    <figure class="fig-card" id="fig2">
+      <div class="fig-top">
+        <div>
+          <p class="fig-title">图 2 · 双侧表征锁死的三重实证（29 语种跨度回归 · 反事实强拆证伪 · 9 模型白盒几何）</p>
+          <p class="fig-sub">切换查看跨语种跨度散点回归、单字符切分反事实对照，以及 9 个开源模型（含字节级 Bolmo-1B）的隐藏层配对检索率</p>
+        </div>
+        <div class="seggroup js-only" role="group" aria-label="图 2 视图切换">
+          <button type="button" class="seg" data-fig2="span" aria-pressed="true">29 语种跨度回归</button>
+          <button type="button" class="seg" data-fig2="cf" aria-pressed="false">单字符强拆反事实证伪</button>
+          <button type="button" class="seg" data-fig2="wb" aria-pressed="false">9 模型白盒表征检索</button>
+        </div>
+      </div>
+      <div class="svg-wrap" id="fig2-body"></div>
+      <figcaption class="fig-cap" id="fig2-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 第三幕：亚毫秒有限轨道前置复原 -->
+<section id="act3" class="sec" aria-labelledby="act3-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">叁</span> <span>第三幕 · 解法与全栈系统收益</span></p>
+      <h2 id="act3-h">把代数问题还给前端：<span class="nw">亚毫秒有限轨道复原</span></h2>
+      <p class="sec-lead">
+        既然物理键盘布局总数不过几十种（构成一个已知的有限双射集合），强迫百亿参数的注意力层或向量检索器去硬算字符逆置换，本身就是在错误的位置对抗架构。
+      </p>
+    </div>
+
+    <p>
+      在词表与分词器之前，我们设计了一层<strong>零训练、纯 CPU 耗时不足 1 毫秒</strong>（中位延迟 <code>3.3 微秒</code>，P99 <code>0.738 毫秒</code>）的<strong>有限轨道典范化前置复原器</strong>：对每一段输入，同时在操作系统物理键位群的候选逆映射轨道 <code>{π<sup>−1</sup>(y)}</code> 上评估字符三元语法对数似然比与文字脚本一致性门控；遇到只有 1–3 个词的超短对话输入，则利用同一用户会话内的多轮似然证据池化做联合判决——对正常母语、代码、网址与双语混杂文本严格保持原样不动，只把确认错位的片段在进入分词器前无损还原回母语词根。
+    </p>
+
+    <div class="cards-3">
+      <article class="info-card">
+        <p class="ic-kicker">零误伤安全铁律</p>
+        <p class="ic-stat">0 / 172,438</p>
+        <h3 class="ic-title">自然语料、代码与双语混杂零误改</h3>
+        <p class="ic-body">
+          在 <code>142,438</code> 段 33 语种正常母语与压力测试文本（95% 误报上限 2.10 × 10<sup>−5</sup>）以及 <code>30,000</code> 条代码、命令行、URL 负样本上实现 <strong>0 次误触发</strong>；在中英/拼音与外文同句混杂的 <code>10,008</code> 段正常伴随文本上同样保持 <strong>0 误伤</strong>，而单次仅 1 个词的超短错位输入经会话级池化后召回率达 <strong>90.4%</strong>（短句总体 <strong>91.2%</strong>）。相比之下，传统桌面自动纠错工具在代码负样本上的误改率高达 <code>49.9%–65.9%</code>。
+        </p>
+      </article>
+
+      <article class="info-card">
+        <p class="ic-kicker">跨数量级帕累托反转</p>
+        <p class="ic-stat">0.8B &gt; 裸 35B</p>
+        <h3 class="ic-title">小 44 倍的轻量模型反超裸跑旗舰</h3>
+        <p class="ic-body">
+          在覆盖 <code>15</code> 个 2026 年开源模型（<code>0.8B</code> 至 <code>35B</code>）的全尺度评测与自建零污染双跳推理基准（无文章时准确率仅 <code>22.5%–36.7%</code>，彻底杜绝背题）上，<code>Qwen3.5-0.8B</code> 挂载亚毫秒前置复原后准确率升至 <strong>40.42%</strong>（<code>2B</code> 达 <strong>49.17%</strong>，<code>4B</code> 达 <strong>56.25%</strong>），全面超越直接读取错位文本的 <code>Qwen4-35B-A3B</code>（<strong>25.42%</strong>），同时省去 <code>89.3</code> 倍的开源思维链 Token 消耗。
+        </p>
+      </article>
+
+      <article class="info-card">
+        <p class="ic-kicker">检索、专业考题与 211 万轮实测</p>
+        <p class="ic-stat">45 / 45 (100%)</p>
+        <h3 class="ic-title">真实世界自然发生，3.79 秒收回成本</h3>
+        <p class="ic-body">
+          前置复原让多语言稠密检索 <code>BGE-M3</code> <code>Recall@10</code> 从 <strong>4.02% 跃升至 94.56%</strong>，并在六种非拉丁文字的多学科专业考试集（<code>3,072</code> 次零兜底调用）上直接拉平原生考分。扫描 WildChat 与 Chatbot Arena 共 <strong>211 万轮真实用户对话</strong>，检出的跨键盘错位样本经人工逐条盲审达 <strong>45 / 45（100.0%）</strong>精确率；按线上真实发生率与省下的长链推理开销折算，整套前置检测累计运行 <strong>3.79 秒</strong>即可收回全部算力成本。
+        </p>
+      </article>
+    </div>
+
+    <figure class="fig-card" id="fig3">
+      <div class="fig-top">
+        <div>
+          <p class="fig-title">图 3 · 亚毫秒前置复原的三类下游恢复（开源模型帕累托反转 · 六语种专业考试 · RAG 稠密检索）</p>
+          <p class="fig-sub">切换查看 0.8B–35B 全尺度帕累托对比、六语种多学科专业考题评测，以及多语言稠密向量检索恢复曲线</p>
+        </div>
+        <div class="seggroup js-only" role="group" aria-label="图 3 视图切换">
+          <button type="button" class="seg" data-fig3="pareto" aria-pressed="true">0.8B–35B 帕累托反转</button>
+          <button type="button" class="seg" data-fig3="exam" aria-pressed="false">六语种专业考试（3,072 次）</button>
+          <button type="button" class="seg" data-fig3="rag" aria-pressed="false">多语言稠密检索（RAG）</button>
+        </div>
+      </div>
+      <div class="svg-wrap" id="fig3-body"></div>
+      <figcaption class="fig-cap" id="fig3-cap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 第四幕：理论形式化、诚实边界与核心问答 -->
+<section id="scope" class="sec" aria-labelledby="scope-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker"><span class="sec-num">肆</span> <span>第四幕 · 机器形式化定理与方法边界</span></p>
+      <h2 id="scope-h">把可逆与不可逆的边界，<span class="nw">用机器证明钉死</span></h2>
+      <p class="lede">
+        为了确保「何时唯一可解、何时多轮收敛、何时存在任何算法都跨不过去的信息论高墙」在数学上严丝合缝，项目将信道代数与统计判决理论部分全部写进了交互式定理证明器 <code>Lean 4</code>（<code>v4.37.0-rc2</code>），完成了 <code>852</code> 行、<code>42</code> 条核心定理（共 <code>60</code> 个形式化声明）的<strong>零未证假设（<code>0 sorry</code>）</strong>机器校验。
+      </p>
+    </div>
+
+    <div class="lean-grid" aria-label="Lean 4 机器校验的五大定理模块">
+      <div class="lean-pill">
+        <span class="lp-n">模块 I · 8 条定理</span>
+        <h3 class="lp-t">双射信道与零条件熵</h3>
+        <p class="lp-d">有限物理键位双射的左逆唯一性、香农互信息守恒及无损轨道等价类划分。</p>
+      </div>
+      <div class="lean-pill">
+        <span class="lp-n">模块 II · 7 条定理</span>
+        <h3 class="lp-t">分段切换可辨识性</h3>
+        <p class="lp-d">同一句内中途切换键盘布局时，滑动窗口轨道分离度与切点唯一恢复条件。</p>
+      </div>
+      <div class="lean-pill">
+        <span class="lp-n">模块 III · 12 条定理</span>
+        <h3 class="lp-t">会话级似然池化收敛</h3>
+        <p class="lp-d">超短对话输入下多轮对数似然比累加的单调集中不等式与误报上界控制。</p>
+      </div>
+      <div class="lean-pill">
+        <span class="lp-n">模块 IV · 8 条定理</span>
+        <h3 class="lp-t">有损同音 Fano 下界</h3>
+        <p class="lp-d">对 <i>m</i> 词同音纤维（如无声调拼音），证明任何解码器的贝叶斯风险不低于 <code>1 − 1/m</code>。</p>
+      </div>
+      <div class="lean-pill">
+        <span class="lp-n">模块 V · 7 条定理</span>
+        <h3 class="lp-t">安全预算与盈亏平衡</h3>
+        <p class="lp-d">零误伤弃权门控下的期望推理 Token 节省率与线上盈亏平衡时间解析解。</p>
+      </div>
+    </div>
+
+    <h3>诚实留白：这套方法能解决什么，不能解决什么</h3>
+    <div class="cards-2">
+      <article class="info-card">
+        <h4 class="ic-title">物理错位可由前端彻底根治，有损拼音不能</h4>
+        <p class="ic-body">
+          有限轨道前置复原之所以能做到亚毫秒且零训练，根本前提是<strong>物理键位错位没有丢失信息</strong>。对于无声调汉语拼音、省略元音的阿拉伯语聊天拉丁转写（Arabizi）或日语罗马字，歧义来自多对一投影本身——正如模块 IV 的 Fano 下界所证，脱离上下文模型或候选词交互，任何纯前端规则都不可能突破 <code>1 / m</code> 的同音天花板。
+        </p>
+      </article>
+      <article class="info-card">
+        <h4 class="ic-title">非严格双射键位与极短孤立词的物理边界</h4>
+        <p class="ic-body">
+          在全部 <code>29</code> 种测试语言中，有 <code>26</code> 种构成严格逐键双射，另有 <code>3</code> 种布局因死键（Dead Key）合成或个别标点空键存在约 <code>0.1%–1.2%</code> 的微小字符折叠（上方转换器会逐字符标出每一处死键与空键）。此外，若整场会话从头到尾只有一个孤立的 2–3 字母短词且恰好与英文合法词拼写重合，保守的零误伤门控会选择弃权放行，而不会冒险篡改用户原文。
+        </p>
+      </article>
+    </div>
+
+    <div class="fig-card">
+      <p class="fig-title">全项目实证与工程模块一览</p>
+      <table class="dtable stack" aria-label="研究模块与实证规模汇总">
+        <thead>
+          <tr>
+            <th>研究模块</th>
+            <th>覆盖对象与实验设计</th>
+            <th class="n">实测规模</th>
+            <th>核心定量结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="研究模块">Stage-1 预注册析因主实验</td>
+            <td data-label="覆盖对象">9 个闭源模型（13 组设置）× 4 跨文字键位 × 线索阶梯与探针</td>
+            <td class="n" data-label="实测规模">64,800 次调用</td>
+            <td data-label="核心结论">错位暴跌 <code>-39.5 pp</code>；不开推理给键表仅 <code>+2.8 pp</code>；推理耗时 <code>67.08×</code> Token</td>
+          </tr>
+          <tr>
+            <td data-label="研究模块">跨语种分词与双侧表征锁死</td>
+            <td data-label="覆盖对象">16 种现代分词器 × 29 语言双主干 + 反事实强拆 + 9 白盒模型</td>
+            <td class="n" data-label="实测规模">5,800+ 次 &amp; 9 模型</td>
+            <td data-label="核心结论">跨度存活率 <i>r</i> = −0.70 / −0.67；强拆母语反跌 <code>-21.5 pp</code>；<code>Bolmo-1B</code> 错位仅 <code>10.0%</code></td>
+          </tr>
+          <tr>
+            <td data-label="研究模块">2026 开源模型尺度与闭源旗舰</td>
+            <td data-label="覆盖对象">15 个开源模型（0.8B–35B）+ 6 个年末闭源旗舰（严格零兜底）</td>
+            <td class="n" data-label="实测规模">11,500+ 次调用</td>
+            <td data-label="核心结论"><code>0.8B/2B/4B</code> 前置复原反超裸 <code>35B</code>；消除闭源旗舰 <code>27.1%–61.2%</code> 密文误拦</td>
+          </tr>
+          <tr>
+            <td data-label="研究模块">六语种专业考试与稠密检索</td>
+            <td data-label="覆盖对象">Global-MMLU-Lite + INCLUDE-base-44（6 文字）与 BGE-M3 检索</td>
+            <td class="n" data-label="实测规模">3,072 次 &amp; 3,087 查询</td>
+            <td data-label="核心结论">专业考试盲复原检出 <code>97.5%</code> 追平原生；<code>BGE-M3</code> <code>Recall@10</code> <code>4.02% → 94.56%</code></td>
+          </tr>
+          <tr>
+            <td data-label="研究模块">安全护栏、真实对话与形式化证明</td>
+            <td data-label="覆盖对象">17.2 万负样本压力测试 + 211 万轮真实对话普查 + Lean 4 证明</td>
+            <td class="n" data-label="实测规模">2.11M 轮 &amp; 42 定理</td>
+            <td data-label="核心结论"><code>0/142,438</code> 与 <code>0/30,000</code> 零误改；真实错位核验 <code>45/45 (100%)</code>；<code>0 sorry</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 核心问答速览（与 JSON-LD FAQPage 逐条同源） -->
+    <h3>核心问答速览</h3>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>忘记切换键盘布局打出的错位文字，和无声调拼音有什么本质区别？</summary>
+        <p>物理键位错位（如俄语 <span lang="ru">привет</span> 在美式 QWERTY 键盘上打出 <code>ghbdtn</code>）在绝大多数操作系统键盘布局下是严格的一对一双射，<strong>香农条件熵为 0 比特，信息分毫未丢</strong>；而无声调拼音（如 <code>beizi</code> 对应杯子、被子、辈子）是多对一有损投影，脱离语境时任何解码器的准确率均受 <code>1 / m</code> 的 Fano 信息论上界约束。</p>
+      </details>
+      <details class="faq-item">
+        <summary>如果直接在提示词里告诉大模型错位规则、甚至附上完整键位对照表，它能读懂吗？</summary>
+        <p>在 <code>64,800</code> 次预注册实验中，关闭长链推理时明确告知布局仅提升 <strong>+3.0 个百分点</strong>，附上完整逐键映射对照表也仅提升 <strong>+2.8 个百分点</strong>。开启长链推理虽可追回 <code>+15.8 pp</code>，但推理 Token 几何平均膨胀 <strong>67.08 倍</strong>，且部分顶级闭源模型会将 <code>27.1%–61.2%</code> 的正常错位文本误判为「密文越狱攻击」而直接拒答。</p>
+      </details>
+      <details class="faq-item">
+        <summary>为什么把错位文本拆成单字符，或者换用无词表的字节级模型依然无法解决？</summary>
+        <p>这就是研究所揭示的<strong>「双侧表征锁死」</strong>：错位一侧把字母锁进错误的 ASCII 二元组合并；而单字符强拆一侧则拆毁了现代大模型赖以提取词义的多字符子词组合嵌入（将正常原生母语拆成单字符反令准确率暴跌 <strong>−21.5 个百分点</strong>）。即使在无固定词表的字节潜变量模型 <code>Bolmo-1B</code> 上，错位句与原句的深层表征配对检索率 <code>Retrieval@1</code> 也仅有 <strong>10.0%</strong>。</p>
+      </details>
+      <details class="faq-item">
+        <summary>亚毫秒有限轨道前置复原是如何做到「零误伤」并让 0.8B 小模型反超 35B 大模型的？</summary>
+        <p>由于操作系统物理键位总数仅几十种，前置复原器在进入分词器前并行评估候选逆映射轨道的字符三元语法似然比与文字脚本一致性，并对超短输入做会话级多轮池化。单核 CPU 中位耗时仅 <strong>3.3 微秒</strong>（不足 1 毫秒），在 <code>142,438</code> 段自然语料与 <code>30,000</code> 条代码负样本上保持 <strong>0 误改</strong>，使 <code>0.8B / 2B / 4B</code> 轻量模型准确率（<code>40.42%–56.25%</code>）反超裸跑错位文本的 <code>35B</code> 旗舰（<code>25.42%</code>），并将 <code>BGE-M3</code> 多语言检索 <code>Recall@10</code> 从 <code>4.02%</code> 恢复至 <strong>94.56%</strong>。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="foot-author">
+          <img class="foot-seal" src="assets/img/seal-name.svg" alt="" width="36" height="36">
+          <div>
+            <p class="foot-name">周易潇潇 · <span lang="en">Xiaoxiao Zhouyi</span></p>
+            <p class="foot-affil">布里斯托大学 工程数学与技术学院（School of Engineering Mathematics and Technology, University of Bristol）</p>
+          </div>
+        </div>
+        <nav class="foot-links" aria-label="相关链接">
+          <a href="https://zhouyixiaoxiao.com/zh/">个人主页（至此）</a>
+          <a href="https://zhouyixiaoxiao.com/zh/ai/skipping-the-ime/">前序探索：跳过输入法？</a>
+          <a href="/">英文早期探索站（Nov 2026 Pilot）</a>
+          <a href="/llms.txt">AI 导读（llms.txt）</a>
+          <a href="/llms-full.txt">完整技术摘要（llms-full.txt）</a>
+          <a href="#stats" data-zy-optout>统计说明</a>
+          <a href="#top">回到页首 ↑</a>
+        </nav>
+        <p class="foot-note">
+          本页为研究项目中文导读页（整条输入法信道研究链路的一部分）。页面内置的键位转换器使用操作系统标准 <code>xkeyboard-config</code> 映射表（<a href="../data/LICENSE-xkeyboard-config.txt">MIT 许可</a>），所有转换运算均在本地浏览器内执行，不上传任何输入文本。
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/keyconv.js"></script>
+<script src="assets/js/converter-zh.js"></script>
+<script src="assets/js/interactive-zh.js"></script>
+</body>
+</html>

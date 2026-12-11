@@ -1,0 +1,44 @@
+# ime.zhouyixiaoxiao.com — Keyboard-state input & IME channel research
+# Public research pages and interactive XKB converter by Xiaoxiao Zhouyi (周易潇潇).
+# Agent-readable & GEO files:
+#   https://ime.zhouyixiaoxiao.com/llms.txt
+#   https://ime.zhouyixiaoxiao.com/llms-full.txt
+#   https://ime.zhouyixiaoxiao.com/zh/facts.json
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ime.zhouyixiaoxiao.com/sitemap.xml
