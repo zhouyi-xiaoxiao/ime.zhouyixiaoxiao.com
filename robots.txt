@@ -3,6 +3,7 @@
 # Agent-readable & GEO files:
 #   https://ime.zhouyixiaoxiao.com/llms.txt
 #   https://ime.zhouyixiaoxiao.com/llms-full.txt
+#   https://ime.zhouyixiaoxiao.com/facts.json
 #   https://ime.zhouyixiaoxiao.com/zh/facts.json
 
 User-agent: GPTBot

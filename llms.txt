@@ -1,8 +1,15 @@
 # 认识键位，却读不懂错位 · 输入法之前的键盘信道与大模型表征机制（周易潇潇 / Xiaoxiao Zhouyi）
 
-> 研究项目主页（简体中文完整导读与交互式物理键位转换器）：https://ime.zhouyixiaoxiao.com/zh/
-> 早期英文探索实验站（UKAIRS 2026 海报试点）：https://ime.zhouyixiaoxiao.com/
-> 作者个人主页：https://zhouyixiaoxiao.com/zh/ （English: https://zhouyixiaoxiao.com/）
+> English Full Research Overview & 70-Layout Converter: https://ime.zhouyixiaoxiao.com/
+> 简体中文完整项目导读与在线物理键位转换器：https://ime.zhouyixiaoxiao.com/zh/
+> Nov 2026 Exploratory Pilot Archive (UKAIRS 2026 Poster): https://ime.zhouyixiaoxiao.com/pilot/
+> Author Homepage: https://zhouyixiaoxiao.com/ (中文: https://zhouyixiaoxiao.com/zh/)
+
+This site presents Xiaoxiao Zhouyi’s (周易潇潇, PhD Researcher, School of Engineering Mathematics and Technology, University of Bristol) empirical, mechanistic, and machine-checked formal investigation of **Pre-IME / Keyboard-State Input Channels** in large language models and multilingual dense retrievers:
+- **Channel I — Lossless Physical Keyboard-Layout Bijection (`H(X|Y) = 0 bits`)**: e.g., Russian `привет` typed on US QWERTY as `ghbdtn`, Korean 2-Set `안녕하세요` as `dkssudgktpdy`, or English shifted one key right (`Golf` → `Hp;g`). Across `64,800` preregistered calls, reading accuracy drops `-39.5 pp` (`[-42.8, -35.9]`); handing non-reasoning models the complete key-by-key table lifts accuracy by only `+2.8 pp` (disclosure `+3.0 pp`), while reasoning costs `67.08×` geometric tokens and triggers `27.1%–61.2%` false cipher/jailbreak blocks. Across `16` modern tokenisers, `29` languages (`r = -0.70 / -0.67` span survival), counterfactual single-character splits (space-separating clean native text drops `-21.5 pp`), and `9` white-box models (including vocabulary-free byte-latent `Bolmo-1B` at `10.0%` `Retrieval@1`), we establish **Two-Sided Representation Lock**. Placing a `< 1 ms` (`3.3 µs` median) zero-training finite-orbit canonicaliser with session-level pooling pre-tokeniser records `0 / 142,438` & `0 / 30,000` false edits (`90.4%` 1-word recall), lifts `0.8B–4B` models (`40.42%–56.25%`) above raw `35B` (`25.42%`), recovers `BGE-M3` `Recall@10` from `4.02%` to `94.56%`, achieves `45 / 45 (100.0%)` manual XKB precision across `2.11M` WildChat/Arena turns (`3.79 s` break-even), and is backed by `42` machine-checked `Lean 4` (`v4.37.0-rc2`, `0 sorry`) theorems.
+- **Channel II — Lossy Toneless Romanisation (`≤ 1/m` Fano Ceiling)**: e.g., toneless Mandarin pinyin `beizi` (`杯子 / 被子 / 辈子`), bounded information-theoretically by `1/m` without contextual disambiguation.
+
+---
 
 本站点展示周易潇潇（Xiaoxiao Zhouyi，布里斯托大学工程数学与技术学院 SEMT 博士研究生）关于「输入法之前的文字信道（Pre-IME / Keyboard-State Text Channels）」的系统性实证、表征机制解剖与机器形式化证明研究。
 
@@ -22,8 +29,11 @@
 
 ## 机器可读资源与链接
 
+- [English Full Research Overview & 70-Layout Converter](https://ime.zhouyixiaoxiao.com/)
 - [中文完整导读与浏览器内 70 键位对交互转换器](https://ime.zhouyixiaoxiao.com/zh/)
 - [完整技术细节与全部实验模块机器导读 (llms-full.txt)](https://ime.zhouyixiaoxiao.com/llms-full.txt)
-- [结构化实验数据摘要 (facts.json)](https://ime.zhouyixiaoxiao.com/zh/facts.json)
+- [Structured Research Facts — English (facts.json)](https://ime.zhouyixiaoxiao.com/facts.json)
+- [结构化实验数据摘要 — 中文 (zh/facts.json)](https://ime.zhouyixiaoxiao.com/zh/facts.json)
+- [Nov 2026 Exploratory Pilot Archive (/pilot/)](https://ime.zhouyixiaoxiao.com/pilot/)
 - [前序探索：跳过输入法？（UKAIRS 2026 海报章节）](https://zhouyixiaoxiao.com/zh/ai/skipping-the-ime/)
 - [作者主页：周易潇潇 (Xiaoxiao Zhouyi)](https://zhouyixiaoxiao.com/zh/)
