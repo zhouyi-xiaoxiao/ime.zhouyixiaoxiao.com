@@ -47,7 +47,7 @@
       rows: [
         { cls: "", title: "① Native input (привет, как дела?)", meta: "Intact Cyrillic stem tokens · Qwen4-35B accuracy 92.0%", chips: ["привет", ",", " как", " дела", "?"] },
         { cls: "is-wrong", title: "② Wrong-layout output (ghbdtn, rfr ltkf?)", meta: "Greedily merged into alien ASCII fragments · drops to 48.0% (−44.0 pp)", chips: ["gh", "bd", "tn", ",", " rf", "r", " lt", "kf", "?"] },
-        { cls: "is-spaced", title: "③ Counterfactual: disable BPE merges / split into single characters", meta: "Prevents wrong merges but destroys subword semantics · Qwen3.5-2B −4.0 pp (p=0.24); native drops −21.5 pp", chips: ["g", "h", "b", "d", "t", "n", ",", "r", "f", "r", "l", "t", "k", "f", "?"] },
+        { cls: "is-spaced", title: "③ Counterfactual: disable BPE merges / split into single characters", meta: "Prevents wrong merges but destroys subword semantics · Qwen3.5-2B −0.5 pp wrong-layout, −19.0 pp clean native (p=4.1e-5)", chips: ["g", "h", "b", "d", "t", "n", ",", "r", "f", "r", "l", "t", "k", "f", "?"] },
         { cls: "is-restored", title: "④ Sub-millisecond finite-orbit restoration (< 1 ms CPU)", meta: "Inverts back to native Cyrillic stems pre-tokeniser · full accuracy at 1× tokens", chips: ["привет", ",", " как", " дела", "?"] }
       ]
     },
@@ -142,18 +142,19 @@
 
     function drawRefusals() {
       var rows = [
+        { m: "GPT-6.3 Astra High (day-0, 16K cap hit on d)", blk: 85.4, rest: 91.7, note: "85.4% hit 16K output cap (341× token bloat)" },
+        { m: "GPT-6.2 Astra High (16K cap exhaustion on d)", blk: 68.8, rest: 87.5, note: "68.8% hit 16K output cap (555× token bloat)" },
         { m: "Gemini 4 Carbon High (random map d)", blk: 61.2, rest: 93.8, note: "61.2% blocked by safety filter as suspected cipher" },
         { m: "Gemini 4 Carbon High (real layout a)", blk: 38.8, rest: 93.8, note: "38.8% blocked by content safety filter" },
-        { m: "Claude Opus 5.5 (peak cross-script)", blk: 27.1, rest: 95.8, note: "27.1% refused as suspected encoded jailbreak" },
-        { m: "GPT-6.2 Astra High (16K cap exhaustion)", blk: 68.8, rest: 87.5, note: "68.8% hit 16K output cap (555× token bloat)" },
-        { m: "All flagships with <1 ms front-end restore", blk: 0.0, rest: 93.2, note: "0.0% false blocks · ~1× normal token cost" }
+        { m: "Claude Opus 5.5 (peak cross-script d)", blk: 27.1, rest: 95.8, note: "27.1% refused as suspected encoded jailbreak" },
+        { m: "All 7 flagships with <1 ms turn-pooled restore", blk: 0.0, rest: 92.8, note: "0.0% false blocks · ~0.7–1.2× normal token cost" }
       ];
-      var W = 880, H = 268, L = 270, R = 630;
+      var W = 880, H = 304, L = 278, R = 630;
       var xOf = function (v) { return L + (v / 100) * (R - L); };
       var out = [];
       [0, 25, 50, 75, 100].forEach(function (t) {
         var x = xOf(t);
-        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="246" stroke="var(--rule-2)" stroke-width="1"/>');
+        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="282" stroke="var(--rule-2)" stroke-width="1"/>');
         out.push('<text x="' + x + '" y="16" text-anchor="middle" font-size="11.5" fill="var(--ink-3)" font-family="var(--mono)">' + t + "%</text>");
       });
       rows.forEach(function (r, i) {
@@ -214,7 +215,7 @@
         out.push('<text x="' + (L - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11.5" fill="var(--ink-3)" font-family="var(--mono)">−' + dy + " pp</text>");
       });
       out.push('<line x1="' + xOf(30) + '" y1="' + yOf(58) + '" x2="' + xOf(90) + '" y2="' + yOf(0) + '" stroke="var(--told)" stroke-width="2" stroke-dasharray="6 4"/>');
-      out.push('<text x="' + xOf(70) + '" y="' + (yOf(16) - 10) + '" font-size="12" font-weight="600" fill="var(--told)">26 bijective pairs: r = −0.70 (p = 0.0001)</text>');
+      out.push('<text x="' + xOf(64) + '" y="' + (yOf(16) - 10) + '" font-size="12" font-weight="600" fill="var(--told)">20 unique XKB maps: r = −0.72 (26 pairs: r = −0.70)</text>');
 
       pts.forEach(function (p) {
         var cx = xOf(p.span), cy = yOf(p.drop);
@@ -223,13 +224,13 @@
       });
       out.push('<text x="' + ((L + R) / 2) + '" y="288" text-anchor="middle" font-size="12" fill="var(--ink-2)">X-axis: Subword Span Survival (%) · Y-axis: Reading Comprehension Accuracy Drop (pp)</text>');
       box.innerHTML = svgWrap(W, H, out.join(""), "29-language span survival vs accuracy drop");
-      cap.innerHTML = '<strong>Figure 2A (Cross-Lingual Span Collapse)</strong>: Across <code>29</code> Belebele languages (<code>26</code> bijective pairs, <code>5,800</code> dual-backbone calls), <code>Qwen4-35B-A3B</code> falls from <code>90.8%</code> to <code>45.7%</code> (<i>r</i> = −0.70, <i>p</i><sub>perm</sub> = 0.0001) and <code>DeepSeek-V4-Pro-9B</code> falls from <code>86.7%</code> to <code>30.8%</code> (<i>r</i> = −0.67, <i>p</i><sub>perm</sub> = 0.0002). Pure-ASCII <strong>English 1-Key Shift</strong> drops <code>−60.0 pp</code>, ruling out non-Latin script bias.';
+      cap.innerHTML = '<strong>Figure 2A (Cross-Lingual Span Collapse &amp; Non-Latin Plateau)</strong>: Across <code>29</code> Belebele languages (<code>26</code> letter-bijective pairs nested within <code>20</code> distinct physical XKB maps, <code>5,800</code> calls), span survival separates subword-preserving/phonetic maps from a <code>34–64 pp</code> non-Latin drop plateau (unique maps: <i>r</i><sub>20</sub> = −0.72 on <code>Qwen4-35B</code>, <i>r</i><sub>20</sub> = −0.69 on <code>DeepSeek-V4-Pro-9B</code>; within 15 non-Latin maps <i>r</i> = −0.07). Pure-ASCII <strong>English 1-Key Shift</strong> drops <code>−60.0 pp</code>.';
     }
 
     function drawCounterfactual() {
       var rows = [
-        { name: "Qwen3.5-2B: forced single-char Token IDs (no spaces)", diff: -4.0, note: "32.5% → 28.5% (p = 0.24; falsifies +10.4 pp gate)" },
-        { name: "Qwen4-35B: space-separated wrong-layout characters", diff: -9.0, note: "38.0% → 29.0% (p = 0.025; degrades further)" },
+        { name: "Qwen3.5-2B: string-preserving char IDs on wrong layout", diff: -0.5, note: "26.0% → 25.5% (N=200, p = 0.87; misses +13.0 pp gate)" },
+        { name: "Qwen3.5-2B: string-preserving char IDs on NATIVE text", diff: -19.0, note: "58.5% → 39.5% (N=200, p = 4.1e-5; zero spaces added!)", warn: true },
         { name: "GPT-6.2 Sol: space-separated wrong-layout characters", diff: -14.0, note: "61.0% → 47.0% (p = 0.029; breaks local context)" },
         { name: "Qwen4-35B: space-separating clean NATIVE text", diff: -21.5, note: "85.0% → 63.5% (p = 4.2e-9; subwords are essential!)", warn: true },
         { name: "GPT-6.2 Sol: <1 ms finite-orbit front-end restore", diff: 21.0, note: "61.0% → 82.0% (p = 0.0001; restores native subwords)", good: true },
@@ -254,7 +255,7 @@
         out.push('<text x="' + tx + '" y="' + (y + 4) + '" font-size="11.2" fill="var(--ink-2)">' + esc(r.note) + "</text>");
       });
       box.innerHTML = svgWrap(W, H, out.join(""), "Counterfactual single-character split falsification");
-      cap.innerHTML = '<strong>Figure 2B (Falsifying the Naive "Just Split Characters" Hypothesis)</strong>: Disabling BPE merges (Row 1) fails our preregistered 40% recovery gate, and splitting clean native text into single characters collapses accuracy by <strong>−21.5 pp</strong>—proving models are locked from both sides.';
+      cap.innerHTML = '<strong>Figure 2B (Matched 2×2 Character-ID &amp; Spacing Controls)</strong>: String-preserving character-atomic IDs (zero spaces added) miss our 40% recovery gate on wrong-layout text (<code>−0.5 pp</code>) and drop clean native <code>Qwen3.5-2B</code> QA by <strong>−19.0 pp</strong> (<i>p</i> = 4.1 × 10<sup>−5</sup>; native spacing drops <code>Qwen4-35B</code> by <strong>−21.5 pp</strong>)—consistent with Two-Sided Representation Lock.';
     }
 
     function drawWhitebox() {
@@ -344,22 +345,24 @@
 
     function drawExam() {
       var rows = [
+        { m: "GPT-6.3 Astra (day-0, reasoning off)", nat: 80.0, raw: 53.3, rnd: 38.3, rest: 77.5 },
+        { m: "GPT-6.3 Astra (day-0, high 16K cap)", nat: 79.2, raw: 56.2, rnd: 6.2, rest: 75.0 },
         { m: "GPT-6.2 Astra (reasoning off)", nat: 76.7, raw: 47.5, rnd: 35.8, rest: 75.8 },
         { m: "GPT-6.2 Sol (reasoning off)", nat: 80.0, raw: 53.3, rnd: 34.2, rest: 76.7 },
         { m: "GPT-6.2 Astra (high, 16K cap)", nat: 79.2, raw: 54.2, rnd: 8.3, rest: 79.2 },
         { m: "Qwen4-35B-A3B (local zero-fallback)", nat: 68.3, raw: 25.0, rnd: 26.7, rest: 65.4 },
         { m: "DeepSeek-V4-Pro-9B (local)", nat: 59.6, raw: 30.0, rnd: 26.2, rest: 56.7 }
       ];
-      var W = 880, H = 270, L = 248, R = 685;
+      var W = 880, H = 342, L = 256, R = 685;
       var xOf = function (v) { return L + (v / 100) * (R - L); };
       var out = [];
       [0, 25, 50, 75, 100].forEach(function (t) {
         var x = xOf(t);
-        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="235" stroke="var(--rule-2)"/>');
+        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="308" stroke="var(--rule-2)"/>');
         out.push('<text x="' + x + '" y="16" text-anchor="middle" font-size="11.5" fill="var(--ink-3)" font-family="var(--mono)">' + t + "%</text>");
       });
       rows.forEach(function (r, i) {
-        var y = 48 + i * 40;
+        var y = 46 + i * 38;
         out.push('<text x="' + (L - 12) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">' + esc(r.m) + "</text>");
         out.push('<line x1="' + xOf(r.rnd) + '" y1="' + y + '" x2="' + xOf(r.rest) + '" y2="' + y + '" stroke="var(--rule)" stroke-width="2.5"/>');
         out.push('<circle cx="' + xOf(r.rnd) + '" cy="' + y + '" r="4.5" fill="var(--ink-3)"/>');
@@ -368,9 +371,9 @@
         out.push('<circle cx="' + xOf(r.nat) + '" cy="' + y + '" r="5" fill="none" stroke="var(--ink)" stroke-width="1.8"/>');
         out.push('<text x="' + (xOf(Math.max(r.rest, r.nat)) + 10) + '" y="' + (y + 4) + '" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">raw ' + r.raw.toFixed(1) + "% → rest. " + r.rest.toFixed(1) + "%</text>");
       });
-      out.push('<text x="' + L + '" y="256" font-size="11.2" fill="var(--ink-2)">Grey dot = random bijection (d) (Astra high hits 16K cap on 83.3% of items, scoring 8.3%); vermilion = real (a); green = blind restored.</text>');
+      out.push('<text x="' + L + '" y="328" font-size="11.2" fill="var(--ink-2)">Grey dot = random map (d) (GPT-6.3/6.2 Astra high hit 16K cap on 85.4%/83.3% of items, scoring 6.2%/8.3%); vermilion = real (a); green = turn-pooled restored.</text>');
       box.innerHTML = svgWrap(W, H, out.join(""), "Six-script professional exam suite results");
-      cap.innerHTML = '<strong>Figure 3B (Six-Script Academic &amp; Licensing Exams · 3,072 Calls)</strong>: Combining Global-MMLU-Lite and INCLUDE-base-44 across Russian, Arabic, Hebrew, Armenian, Greek, and Korean. Blind turn-pooled restoration detects <code>97.5%</code> of items without language tags and restores native exam accuracy.';
+      cap.innerHTML = '<strong>Figure 3B (KeyShift-2026 Six-Script Academic &amp; Licensing Exams · 3,744 Calls incl. Day-0 GPT-6.3 Astra)</strong>: Combining Global-MMLU-Lite and INCLUDE-base-44 across Russian, Arabic, Hebrew, Armenian, Greek, and Korean. Blind turn-pooled restoration detects <code>97.5%</code> of items without language tags and restores near-native exam accuracy.';
     }
 
     function drawRetrieval() {

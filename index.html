@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 <title>Knowing the Keymap, Misreading the Text: Pre-IME Keyboard Channels &amp; LLM Representation Lock · Xiaoxiao Zhouyi</title>
-<meta name="description" content="Before an input method editor (IME) runs, text reaches language models along two opposite channels: a lossless keyboard-layout bijection and a lossy toneless romanisation. An interactive converter and full research overview across 64,800 preregistered calls, 29 languages, sub-millisecond finite-orbit restoration, and 42 Lean 4 theorems.">
+<meta name="description" content="Before an input method editor (IME) runs, text reaches language models along two opposite channels: a lossless keyboard-layout bijection and a lossy toneless romanisation. An interactive converter and full research overview across 64,800 preregistered calls, 7 Dec-2026 closed flagships (incl. day-0 GPT-6.3 Astra), 29 languages (20 physical XKB maps), sub-millisecond finite-orbit restoration, and 44 Lean 4 theorems.">
 <meta name="keywords" content="keyboard layout mismatch,input method editor,IME channel,subword tokenization,Two-Sided Representation Lock,multilingual dense retrieval,finite-orbit restoration,Lean 4 formal verification,Xiaoxiao Zhouyi,周易潇潇">
 <meta name="author" content="Xiaoxiao Zhouyi (周易潇潇)">
 <link rel="canonical" href="https://ime.zhouyixiaoxiao.com/">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Xiaoxiao Zhouyi · Pre-IME Keyboard Channels">
 <meta property="og:title" content="Knowing the Keymap, Misreading the Text: Pre-IME Keyboard Channels &amp; LLM Representation Lock · Xiaoxiao Zhouyi">
-<meta property="og:description" content="Why does lossless wrong-layout text (0 bits lost) lock LLMs and dense retrievers outside their vocabulary? 64,800 preregistered calls, 29-language Two-Sided Representation Lock, <1 ms finite-orbit restoration (0.8B beating raw 35B), and 42 Lean 4 theorems.">
+<meta property="og:description" content="Why does lossless wrong-layout text (0 bits lost) lock LLMs and dense retrievers outside their vocabulary? 64,800 preregistered calls, day-0 GPT-6.3 Astra validation, 20-layout Two-Sided Representation Lock, <1 ms finite-orbit restoration (0.8B beating raw 35B), and 44 Lean 4 theorems.">
 <meta property="og:url" content="https://ime.zhouyixiaoxiao.com/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="zh_CN">
@@ -36,7 +36,7 @@
 <meta name="twitter:site" content="@xiaoxiaozhouyi">
 <meta name="twitter:creator" content="@xiaoxiaozhouyi">
 <meta name="twitter:title" content="Knowing the Keymap, Misreading the Text: Pre-IME Keyboard Channels &amp; LLM Representation Lock · Xiaoxiao Zhouyi">
-<meta name="twitter:description" content="64,800 preregistered calls, 29-language Two-Sided Representation Lock, <1 ms finite-orbit restoration, 2.11M real-chat census, 42 Lean 4 theorems, and an in-browser 70-layout converter.">
+<meta name="twitter:description" content="64,800 preregistered calls, day-0 GPT-6.3 Astra validation, 20-layout Two-Sided Representation Lock, <1 ms finite-orbit restoration, 2.11M real-chat census, 44 Lean 4 theorems, and an in-browser 70-layout converter.">
 <meta name="twitter:image" content="https://ime.zhouyixiaoxiao.com/og-en.png">
 <link rel="icon" href="zh/assets/img/seal-name.svg" type="image/svg+xml">
 <link rel="stylesheet" href="zh/assets/css/site.css">
@@ -76,7 +76,7 @@
       "@type": "ScholarlyArticle",
       "@id": "https://ime.zhouyixiaoxiao.com/#study",
       "headline": "Knowing the Keymap, Misreading the Text: Pre-IME Keyboard Channels and LLM Representation Lock",
-      "description": "Systematic empirical, mechanistic, and formal investigation of two pre-IME input channels: lossless physical keyboard-layout bijections (0 bits conditional entropy) versus lossy toneless romanisation projections (bounded by Fano's 1/m ceiling). Covers 64,800 preregistered calls, 29-language Two-Sided Representation Lock, 9 white-box models including byte-latent Bolmo-1B, sub-millisecond zero-training finite-orbit front-end restoration, a 2.11M-turn real-chat census, and 42 machine-checked Lean 4 theorems.",
+      "description": "Systematic empirical, mechanistic, and formal investigation of two pre-IME input channels: lossless physical keyboard-layout bijections (0 bits conditional entropy over canonicalised letter domains) versus lossy toneless romanisation projections (bounded by 1/m under a uniform homophone-fibre prior). Covers 64,800 preregistered calls, 7 Dec-2026 zero-fallback closed flagships (9,454 calls including 1,984 day-zero GPT-6.3 Astra calls), 29-language (20-map) Two-Sided Representation Lock, 9 white-box models including byte-latent Bolmo-1B, sub-millisecond zero-training finite-orbit front-end restoration, a 2.11M-turn real-chat census, and 44 machine-checked Lean 4 theorems.",
       "inLanguage": "en-GB",
       "dateModified": "2026-12-11",
       "url": "https://ime.zhouyixiaoxiao.com/",
@@ -109,7 +109,7 @@
           "name": "Why does splitting text into single characters or using a vocabulary-free byte-latent model still fail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Models face a Two-Sided Representation Lock: wrong-layout text merges into alien ASCII bigrams on one side, while forcing single-character splits destroys the multi-character subword embeddings models rely on for lexical meaning (space-separating clean native text collapses Qwen4-35B by −21.5 percentage points). Even vocabulary-free byte-latent Bolmo-1B achieves only 10.0% parallel sentence Retrieval@1 on wrong-layout bytes."
+            "text": "Models face a Two-Sided Representation Lock: wrong-layout text merges into alien ASCII bigrams on one side, while forcing string-preserving single-character IDs destroys the multi-character subword embeddings models rely on for lexical meaning (dropping clean native Qwen3.5-2B by −19.0 percentage points with zero spaces added, and space-separated native Qwen4-35B by −21.5 percentage points). Even vocabulary-free byte-latent Bolmo-1B achieves only 10.0% parallel sentence Retrieval@1 on wrong-layout bytes."
           }
         },
         {
@@ -117,7 +117,7 @@
           "name": "How does sub-millisecond finite-orbit front-end restoration achieve zero false edits and Pareto inversion?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because OS physical keyboard layouts form a small known finite set, evaluating character trigram log-likelihood ratios and script-consistency gates across candidate inverse orbits takes 3.3 microseconds median (<1 ms P99) on a single CPU core with zero training. Combined with session-level pooling for 1–3 word turns (90.4% recall on 1-word turns), it records 0 false edits across 142,438 natural passages and 30,000 code/URL negatives, lifts 0.8B–4B models (40.42%–56.25%) past raw 35B (25.42%), and restores BGE-M3 Recall@10 from 4.02% to 94.56%."
+            "text": "Because OS physical keyboard layouts form a small known finite set, scoring candidate inverse orbits against 24 rival-Latin lexicons, target Zipf lexical coverage, Unicode script-consistency gates, and protected code/JSON slots takes 8.9 microseconds median (<1 ms P99) on a single CPU core with zero training. Combined with request-level pooling for 1–3 word turns (90.4% recall on 1-word turns), it records 0 false edits across 142,438 clean passages and 30,000 short-turn negatives, lifts 0.8B–4B models (40.42%–56.25%) past raw 35B (25.42%), restores day-zero GPT-6.3 Astra to 88.8%–100.0%, and restores BGE-M3 Recall@10 from 4.02% to 94.56%."
           }
         }
       ]
@@ -424,7 +424,7 @@
         <p class="ic-stat">67.08× / 61.2%</p>
         <h3 class="ic-title">Brute-force CoT decipherment &amp; false cipher blocks</h3>
         <p class="ic-body">
-          Enabling test-time reasoning (<code>C4</code>) turns the model into a slow manual letter-by-letter decoder, recovering <strong>+15.8 pp</strong> at a geometric cost of <strong>67.08×</strong> output tokens (exhausting 4K–8K caps on <code>95%–100%</code> of open-thinking runs). Worse, under strict zero-fallback Dec-2026 evaluation, frontier safety classifiers mistake benign wrong-layout text for encoded cipher jailbreaks, blocking <strong>27.1%</strong> (<code>Claude Opus 5.5</code>) to <strong>61.2%</strong> (<code>Gemini 4 Carbon High</code>) of queries.
+          Enabling test-time reasoning (<code>C4</code>) turns the model into a slow manual letter-by-letter decoder, recovering <strong>+15.8 pp</strong> at a geometric cost of <strong>67.08×</strong> output tokens (exhausting 4K–8K caps on <code>95%–100%</code> of open-thinking runs). Across <code>7</code> zero-fallback Dec-2026 closed flagships (<code>9,454</code> calls, including <code>1,984</code> day-zero <code>GPT-6.3 Astra</code> calls where <code>none</code> drops <code>90.0% → 38.8% / 26.2%</code> and <code>high</code> hits 16K caps on <strong>85.4%</strong> of random-map items), frontier safety filters also block <strong>27.1%</strong> (<code>Claude Opus 5.5</code>) to <strong>61.2%</strong> (<code>Gemini 4 Carbon High</code>) of benign queries.
         </p>
       </article>
     </div>
@@ -479,19 +479,19 @@
     <div class="cards-2">
       <article class="info-card">
         <p class="ic-kicker">Side 1 · Incompatible Greedy Merges</p>
-        <p class="ic-stat">r = -0.70 / -0.67</p>
-        <h3 class="ic-title">Span survival collapse—even pure-ASCII shifted English drops 60 points</h3>
+        <p class="ic-stat">r = -0.72 / -0.69</p>
+        <h3 class="ic-title">20-map span collapse &amp; 15-map non-Latin plateau—shifted English drops 60 points</h3>
         <p class="ic-body">
-          Mapped onto US QWERTY, words fracture along English bigram boundaries, inflating token counts <code>1.59–2.18×</code>. Across <code>26</code> strictly bijective languages, <strong>Subword Span Survival</strong> strongly predicts comprehension loss across two independent model backbones (<code>Qwen4-35B-A3B</code>: <code>90.8% → 45.7%</code>, <i>r</i> = −0.70, <i>p</i><sub>perm</sub> = 0.0001; <code>DeepSeek-V4-Pro-9B</code>: <code>86.7% → 30.8%</code>, <i>r</i> = −0.67, <i>p</i><sub>perm</sub> = 0.0002). Crucially, shifting <strong>English one key right</strong>—pure ASCII to pure ASCII—drops accuracy from <code>98.0%</code> to <code>38.0%</code> (and <code>18.0%</code> on DeepSeek).
+          Mapped onto US QWERTY, words fracture along English bigram boundaries, inflating token counts <code>1.59–2.18×</code>. Across <code>26</code> letter-bijective pairs nested within <code>20</code> distinct physical XKB maps, <strong>Subword Span Survival</strong> separates subword-preserving/phonetic maps from a <code>34–64 pp</code> non-Latin drop plateau (<code>Qwen4-35B-A3B</code>: <code>90.8% → 45.7%</code>, <i>r</i><sub>20</sub> = −0.72, <i>r</i><sub>26</sub> = −0.70; <code>DeepSeek-V4-Pro-9B</code>: <code>86.7% → 30.8%</code>, <i>r</i><sub>20</sub> = −0.69; within 15 non-Latin maps <i>r</i> = −0.07). Shifting pure-ASCII <strong>English one key right</strong> drops accuracy from <code>98.0%</code> to <code>38.0%</code> (<code>18.0%</code> on DeepSeek).
         </p>
       </article>
 
       <article class="info-card">
-        <p class="ic-kicker">Side 2 · Irreplaceable Subword Semantics</p>
-        <p class="ic-stat">-4.0 pp / -21.5 pp</p>
-        <h3 class="ic-title">Disabling BPE hurts further, and byte-latent Bolmo-1B aligns at just 10%</h3>
+        <p class="ic-kicker">Side 2 · Matched 2×2 Character-ID Control</p>
+        <p class="ic-stat">-0.5 pp / -19.0 pp</p>
+        <h3 class="ic-title">String-preserving char IDs hurt clean native text, and byte-latent Bolmo-1B aligns at 10%</h3>
         <p class="ic-body">
-          Feeding <strong>single-character Token IDs</strong> directly to a frozen model (eliminating bad merges without adding spaces) lowers <code>Qwen3.5-2B</code> by <strong>−4.0 pp</strong> (<i>p</i> = 0.24, far below our 40% recovery gate); inserting spaces between characters collapses <strong>clean native text</strong> on <code>Qwen4-35B</code> by <strong>−21.5 pp</strong> (<i>p</i> = 4.2 × 10<sup>−9</sup>). White-box hidden-state probing confirms that even vocabulary-free byte-latent <code>Bolmo-1B</code> achieves only <strong>10.0%</strong> parallel sentence <code>Retrieval@1</code> on wrong-layout bytes—because modern lexical semantics depend on multi-character subword (or dynamic byte-patch) composition.
+          Feeding <strong>string-preserving single-character Token IDs</strong> (<code>decode(ids)==text</code>, zero spaces added, <code>N=200</code>) misses our 40% recovery gate on wrong-layout text (<code>26.0% → 25.5%</code>, <strong>−0.5 pp</strong>, <i>p</i> = 0.87) and drops <strong>clean native text</strong> on <code>Qwen3.5-2B</code> by <strong>−19.0 pp</strong> (<code>58.5% → 39.5%</code>, McNemar <i>p</i> = 4.1 × 10<sup>−5</sup>; character spacing drops native <code>Qwen4-35B</code> by <strong>−21.5 pp</strong>). White-box probing across 9 models confirms that even vocabulary-free byte-latent <code>Bolmo-1B</code> achieves only <strong>10.0%</strong> parallel sentence <code>Retrieval@1</code> on wrong-layout bytes.
         </p>
       </article>
     </div>
@@ -526,7 +526,7 @@
     </div>
 
     <p>
-      Ahead of the tokeniser, we place a <strong>zero-training, sub-millisecond CPU front-end canonicaliser</strong> (median latency <code>3.3 µs</code>, P99 <code>0.738 ms</code>) that scores candidate inverse orbits <code>{π<sup>−1</sup>(y)}</code> using character-trigram log-likelihood ratios and Unicode script-consistency gates—augmented with <strong>session-level multi-turn evidence pooling</strong> for 1–3 word conversational turns. Clean native prose, source code, URLs, and mixed-script sentences pass through untouched, while verified wrong-layout spans are deterministically inverted back into native stems before tokenisation.
+      Ahead of the tokeniser, we place a <strong>zero-training, sub-millisecond CPU front-end canonicaliser</strong> (<code>layout-orbit</code>; single-string median <code>8.9 µs</code>, P99 <code>0.738 ms</code>) that masks protected code/URL/JSON slots and scores candidate inverse orbits <code>{π<sup>−1</sup>(y)}</code> against 24 rival-Latin lexicons, target Zipf lexical coverage, and Unicode script-consistency gates—augmented with <strong>request-level multi-field pooling</strong> (and per-field English vetoes) for 1–3 word turns. Clean native prose, source code, URLs, and mixed-script sentences pass through untouched, while verified wrong-layout spans are deterministically inverted back into native stems before moderation and tokenisation.
     </p>
 
     <div class="cards-3">
@@ -551,9 +551,9 @@
       <article class="info-card">
         <p class="ic-kicker">RAG, Exams &amp; 2.11M Real Chats</p>
         <p class="ic-stat">45 / 45 (100%)</p>
-        <h3 class="ic-title">Naturally occurring in the wild; 3.79 s break-even</h3>
+        <h3 class="ic-title">Automated in-memory chat audit; 3.79 s user break-even</h3>
         <p class="ic-body">
-          Restores <code>BGE-M3</code> <code>Recall@10</code> from <strong>4.02% to 94.56%</strong> and recovers native exam performance across a 6-script academic &amp; professional licensing benchmark (<code>3,072</code> zero-fallback calls). Auditing <strong>2.11 million real user turns</strong> from WildChat and Chatbot Arena yields <strong>45 / 45 (100.0%)</strong> manual precision on detected XKB mismatches, breaking even on total CPU compute after just <strong>3.79 seconds</strong> of deployed traffic.
+          Restores <code>BGE-M3</code> <code>Recall@10</code> from <strong>4.02% to 94.56%</strong> and recovers near-native exam performance across our 6-script <code>KeyShift-2026</code> suite (<code>3,744</code> zero-fallback calls incl. day-zero <code>GPT-6.3 Astra</code>). Streaming <strong>2.11 million real user turns</strong> from WildChat and LMSYS Arena (zero human raw-log PII exposure) yields <strong>45 / 45 (100.0%)</strong> automated 3-way validation precision on XKB detections (<code>0.22/10k</code> WildChat yield), with a <strong>3.79-second</strong> user manual-repair break-even threshold.
         </p>
       </article>
     </div>
@@ -566,7 +566,7 @@
         </div>
         <div class="seggroup js-only" role="group" aria-label="Figure 3 view toggle">
           <button type="button" class="seg" data-fig3="pareto" aria-pressed="true">0.8B–35B Pareto Inversion</button>
-          <button type="button" class="seg" data-fig3="exam" aria-pressed="false">6-Script Exams (3,072 Calls)</button>
+          <button type="button" class="seg" data-fig3="exam" aria-pressed="false">6-Script Exams (3,744 Calls)</button>
           <button type="button" class="seg" data-fig3="rag" aria-pressed="false">Multilingual Dense Retrieval</button>
         </div>
       </div>
@@ -583,35 +583,35 @@
       <p class="sec-kicker"><span class="sec-num">IV</span> <span>Act IV · Machine-Checked Proofs &amp; Honest Scope Boundaries</span></p>
       <h2 id="scope-h">Pinning down reversible vs. irreversible limits in Lean 4</h2>
       <p class="lede">
-        To make the boundary between exact invertibility, multi-turn statistical convergence, and irreducible homophone loss mathematically airtight, all channel-algebra and decision-theoretic claims are formalised in <code>Lean 4</code> (<code>v4.37.0-rc2</code>): <code>852</code> lines, <code>42</code> theorems (<code>60</code> declarations total), compiled with <strong>zero unproved assumptions (<code>0 sorry</code>)</strong>.
+        To make every conditional design specification, multiple-testing bound, greedy tokeniser counterexample, and restoration invariant mathematically airtight, all five mathematical components are formalised in <code>Lean 4</code> (<code>v4.37.0-rc2</code> + <code>Mathlib4</code>): <code>905</code> lines, <code>44</code> theorems and <code>21</code> definitions (<code>65</code> declarations total), compiled with <strong>zero unproved assumptions (<code>0 sorry</code>)</strong>.
       </p>
     </div>
 
     <div class="lean-grid" aria-label="Five Lean 4 formalised theorem modules">
       <div class="lean-pill">
-        <span class="lp-n">Module I · 8 Theorems</span>
-        <h3 class="lp-t">Bijective Orbits &amp; Zero Entropy</h3>
-        <p class="lp-d">Left-inverse uniqueness, Shannon mutual-information conservation, and finite orbit partitioning.</p>
+        <span class="lp-n">LosslessBijection · 8 Thms</span>
+        <h3 class="lp-t">Letter-Domain Bijections &amp; Entropy</h3>
+        <p class="lp-d">Exact round-trip inversion, passthrough invariance, Shannon entropy conservation, and unique decodability.</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">Module II · 7 Theorems</span>
-        <h3 class="lp-t">Mid-Turn Switch Identifiability</h3>
-        <p class="lp-d">Sliding-window orbit separation and unique change-point recovery when layouts switch mid-sentence.</p>
+        <span class="lp-n">LossyHomophone · 7 Thms</span>
+        <h3 class="lp-t">Uniform-Fibre 1/m Ceiling &amp; C5</h3>
+        <p class="lp-d">Deterministic &amp; randomised <code>1/m</code> bounds and Bayes-optimal abstention under uniform homophone fibres.</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">Module III · 12 Theorems</span>
-        <h3 class="lp-t">Session-Pooled Concentration</h3>
-        <p class="lp-d">Monotonic exponential error decay and false-positive upper bounds across ultra-short multi-turn inputs.</p>
+        <span class="lp-n">EstimandAndInference · 12 Thms</span>
+        <h3 class="lp-t">Sign-Flip, Holm, IUT &amp; TOST</h3>
+        <p class="lp-d">Hierarchical <code>θ(x,z)</code> telescoping, <code>2<sup>M</sup></code> cluster sign involutions, and dependence-free FWER/IUT/TOST bounds.</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">Module IV · 8 Theorems</span>
-        <h3 class="lp-t">Lossy Homophone Fano Bound</h3>
-        <p class="lp-d">Proves any decoder on an <i>m</i>-word homophone fibre incurs Bayes risk at least <code>1 − 1/m</code>.</p>
+        <span class="lp-n">SubwordNonEquivariance · 8 Thms</span>
+        <h3 class="lp-t">Greedy BPE &amp; Counterfactual Gate</h3>
+        <p class="lp-d">Atomic singleton equivariance, constructive cross-boundary subword merge witness, and gate algebra.</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">Module V · 7 Theorems</span>
-        <h3 class="lp-t">Safety Gate &amp; Break-Even</h3>
-        <p class="lp-d">Closed-form reasoning-token savings and compute break-even thresholds under zero-harm abstention.</p>
+        <span class="lp-n">LayoutOrbitAndEconomics · 9 Thms</span>
+        <h3 class="lp-t">Slot Guard, LLR Pooling &amp; ROG</h3>
+        <p class="lp-d">Protected-slot invariance, conditionally independent LLR additivity, per-orbit <code>OCS=1/ROG=0</code>, and break-even.</p>
       </div>
     </div>
 
@@ -651,27 +651,27 @@
           </tr>
           <tr>
             <td data-label="Module">Two-Sided Representation Lock</td>
-            <td data-label="Coverage">16 modern tokenisers × 29 languages (dual backbones) + counterfactuals + 9 white-box</td>
-            <td class="n" data-label="Scale">5,800+ calls &amp; 9 models</td>
-            <td data-label="Finding">Span survival <i>r</i> = −0.70 / −0.67; native spacing <code>−21.5 pp</code>; <code>Bolmo-1B</code> raw <code>10.0%</code></td>
+            <td data-label="Coverage">16 modern tokenisers × 29 languages (20 physical maps) + 2×2 char-ID + 9 white-box</td>
+            <td class="n" data-label="Scale">6,000+ calls &amp; 9 models</td>
+            <td data-label="Finding">Unique-map <i>r</i><sub>20</sub> = −0.72 / −0.69; native char-ID <code>−19.0 pp</code>; <code>Bolmo-1B</code> R@1 <code>10.0%</code></td>
           </tr>
           <tr>
-            <td data-label="Module">2026 Open Scaling &amp; Closed Flagships</td>
-            <td data-label="Coverage">15 open models (0.8B–35B) + 6 Dec-2026 closed flagships (strict zero-fallback)</td>
-            <td class="n" data-label="Scale">11,500+ calls</td>
-            <td data-label="Finding">Restored <code>0.8B/2B/4B</code> beat raw <code>35B</code>; eliminates <code>27.1%–61.2%</code> cipher blocks</td>
+            <td data-label="Module">2026 Open Scaling &amp; 7 Closed Flagships</td>
+            <td data-label="Coverage">15 open models (0.8B–35B) + 7 Dec-2026 closed flagships incl. day-0 GPT-6.3 Astra</td>
+            <td class="n" data-label="Scale">13,500+ calls</td>
+            <td data-label="Finding">Restored <code>0.8B/2B/4B</code> beat raw <code>35B</code>; <code>GPT-6.3</code> restored <code>88.8%–100%</code>; 0% blocks</td>
           </tr>
           <tr>
-            <td data-label="Module">Six-Script Exams &amp; Dense Retrieval</td>
+            <td data-label="Module">KeyShift-2026 Exams &amp; Dense Retrieval</td>
             <td data-label="Coverage">Global-MMLU-Lite + INCLUDE-base-44 (6 scripts) &amp; BGE-M3 / Qwen3-Embedding</td>
-            <td class="n" data-label="Scale">3,072 calls &amp; 3,087 queries</td>
-            <td data-label="Finding"><code>97.5%</code> blind exam detection to native parity; <code>BGE-M3</code> <code>Recall@10</code> <code>4.02% → 94.56%</code></td>
+            <td class="n" data-label="Scale">3,744 calls &amp; 1,400 queries</td>
+            <td data-label="Finding"><code>97.5%</code> blind exam detection to near-native parity; <code>BGE-M3</code> <code>Recall@10</code> <code>4.02% → 94.56%</code></td>
           </tr>
           <tr>
             <td data-label="Module">Safety Gate, WildChat &amp; Lean 4</td>
-            <td data-label="Coverage">172k negative stress suite + 2.11M real-chat census + Lean 4 formal proofs</td>
-            <td class="n" data-label="Scale">2.11M turns &amp; 42 thms</td>
-            <td data-label="Finding"><code>0/142,438</code> &amp; <code>0/30,000</code> FP; <code>45/45 (100%)</code> real XKB precision; <code>0 sorry</code></td>
+            <td data-label="Coverage">172k negative stress suite + 2.11M real-chat scan + Lean 4 formal proofs</td>
+            <td class="n" data-label="Scale">2.11M turns &amp; 44 thms</td>
+            <td data-label="Finding"><code>0/142,438</code> &amp; <code>0/30,000</code> FP; <code>45/45 (100%)</code> automated XKB precision; <code>0 sorry</code></td>
           </tr>
         </tbody>
       </table>
@@ -689,11 +689,11 @@
       </details>
       <details class="faq-item">
         <summary>Why does splitting text into single characters or using a vocabulary-free byte-latent model still fail?</summary>
-        <p>Models face a <strong>Two-Sided Representation Lock</strong>: wrong-layout text merges into alien ASCII bigrams on one side, while forcing single-character splits destroys the multi-character subword embeddings models rely on for lexical meaning (space-separating clean native text collapses <code>Qwen4-35B</code> by <strong>−21.5 percentage points</strong>). Even vocabulary-free byte-latent <code>Bolmo-1B</code> achieves only <strong>10.0%</strong> parallel sentence <code>Retrieval@1</code> on wrong-layout bytes.</p>
+        <p>Models face a <strong>Two-Sided Representation Lock</strong>: wrong-layout text merges into alien ASCII bigrams on one side, while forcing string-preserving single-character IDs destroys the multi-character subword embeddings models rely on for lexical meaning (dropping clean native <code>Qwen3.5-2B</code> by <strong>−19.0 percentage points</strong> with zero spaces added, and space-separated native <code>Qwen4-35B</code> by <strong>−21.5 percentage points</strong>). Even vocabulary-free byte-latent <code>Bolmo-1B</code> achieves only <strong>10.0%</strong> parallel sentence <code>Retrieval@1</code> on wrong-layout bytes.</p>
       </details>
       <details class="faq-item">
         <summary>How does sub-millisecond finite-orbit front-end restoration achieve zero false edits and Pareto inversion?</summary>
-        <p>Because OS physical keyboard layouts form a small known finite set, evaluating character-trigram log-likelihood ratios and script-consistency gates across candidate inverse orbits takes <strong>3.3 microseconds</strong> median (&lt;1 ms P99) on a single CPU core with zero training. Combined with session-level pooling for 1–3 word turns (<code>90.4%</code> recall on 1-word turns), it records <strong>0 false edits</strong> across <code>142,438</code> natural passages and <code>30,000</code> code/URL negatives, lifts <code>0.8B–4B</code> models (<code>40.42%–56.25%</code>) past raw <code>35B</code> (<code>25.42%</code>), and restores <code>BGE-M3</code> <code>Recall@10</code> from <code>4.02%</code> to <strong>94.56%</strong>.</p>
+        <p>Because OS physical keyboard layouts form a small known finite set, scoring candidate inverse orbits against 24 rival-Latin lexicons, target Zipf lexical coverage, Unicode script-consistency gates, and protected code/JSON slots takes <strong>8.9 microseconds</strong> median (&lt;1 ms P99) on a single CPU core with zero training. Combined with request-level pooling for 1–3 word turns (<code>90.4%</code> recall on 1-word turns), it records <strong>0 false edits</strong> across <code>142,438</code> clean passages and <code>30,000</code> short-turn negatives, lifts <code>0.8B–4B</code> models (<code>40.42%–56.25%</code>) past raw <code>35B</code> (<code>25.42%</code>), restores day-zero <code>GPT-6.3 Astra</code> to <code>88.8%–100.0%</code>, and restores <code>BGE-M3</code> <code>Recall@10</code> from <code>4.02%</code> to <strong>94.56%</strong>.</p>
       </details>
     </div>
   </div>

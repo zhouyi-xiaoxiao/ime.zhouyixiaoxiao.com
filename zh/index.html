@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 <title>认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制 · 周易潇潇</title>
-<meta name="description" content="当用户忘切键盘布局或省去输入法选字，落入大模型的文字分为无损双射与有损同音两类信道。一项覆盖 64,800 次预注册实验、29 种语言双侧表征锁死机制、亚毫秒有限轨道复原与 42 条 Lean 4 形式化定理的研究导读与在线键位转换器。">
+<meta name="description" content="当用户忘切键盘布局或省去输入法选字，落入大模型的文字分为无损双射与有损同音两类信道。一项覆盖 64,800 次预注册实验、7 款 12 月闭源旗舰（含首日 GPT-6.3 Astra）、29 种语言（20 张物理键表）双侧表征锁死机制、亚毫秒有限轨道复原与 44 条 Lean 4 形式化定理的研究导读与在线键位转换器。">
 <meta name="keywords" content="键盘布局错位,输入法信道,子词分词器,双侧表征锁死,大模型多语言鲁棒性,稠密检索崩溃,有限轨道复原,Lean 4形式化证明,周易潇潇,Xiaoxiao Zhouyi,keyboard layout mismatch,IME channel,subword tokenization">
 <meta name="author" content="周易潇潇 (Xiaoxiao Zhouyi)">
 <link rel="canonical" href="https://ime.zhouyixiaoxiao.com/zh/">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="周易潇潇 · 键盘信道与表征机制研究">
 <meta property="og:title" content="认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制 · 周易潇潇">
-<meta property="og:description" content="一比特没丢的错位文字为何把大模型和稠密检索器锁在词表门外？覆盖 64,800 次预注册对照、29 语种双侧表征锁死、亚毫秒前置复原（0.8B 反超裸 35B）与 42 条 Lean 4 定理的完整中文导读与在线转换器。">
+<meta property="og:description" content="一比特没丢的错位文字为何把大模型和稠密检索器锁在词表门外？覆盖 64,800 次预注册对照、首日 GPT-6.3 Astra 实测、20 键表双侧表征锁死、亚毫秒前置复原（0.8B 反超裸 35B）与 44 条 Lean 4 定理的完整中文导读与在线转换器。">
 <meta property="og:url" content="https://ime.zhouyixiaoxiao.com/zh/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_GB">
@@ -36,7 +36,7 @@
 <meta name="twitter:site" content="@xiaoxiaozhouyi">
 <meta name="twitter:creator" content="@xiaoxiaozhouyi">
 <meta name="twitter:title" content="认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制 · 周易潇潇">
-<meta name="twitter:description" content="覆盖 64,800 次预注册实验、29 语种双侧表征锁死机制、亚毫秒有限轨道复原与 42 条 Lean 4 机器校验定理的研究导读与在线多语种物理键位转换器。">
+<meta name="twitter:description" content="覆盖 64,800 次预注册实验、首日 GPT-6.3 Astra 实测、20 键表双侧表征锁死机制、亚毫秒有限轨道复原与 44 条 Lean 4 机器校验定理的研究导读与在线多语种物理键位转换器。">
 <meta name="twitter:image" content="https://ime.zhouyixiaoxiao.com/og-zh.png">
 <link rel="icon" href="assets/img/seal-name.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -76,7 +76,7 @@
       "@type": "ScholarlyArticle",
       "@id": "https://ime.zhouyixiaoxiao.com/zh/#study",
       "headline": "认识键位，却读不懂错位：输入法之前的键盘信道与大模型表征机制",
-      "description": "系统研究输入法之前的两类文本信道：无损物理键盘布局双射（条件熵 0 bit）与有损无声调罗马化投影（受 1/m Fano 上界约束）。通过 64,800 次预注册实验、29 语种分词跨度回归、单字符强拆反事实证伪与 9 模型白盒隐藏态几何揭示「双侧表征锁死」机制，并提出亚毫秒零训练有限轨道前置复原器与 42 条 Lean 4 形式化定理。",
+      "description": "系统研究输入法之前的两类文本信道：无损物理键盘布局双射（规整字母域条件熵 0 bit）与有损无声调罗马化投影（均匀同音纤维先验下受 1/m 上界约束）。通过 64,800 次预注册实验、7 款 12 月闭源旗舰（9,454 次零兜底调用，含首日 GPT-6.3 Astra 1,984 次实测）、29 语种（20 张独立物理键表）分词跨度分析、2×2 单字符 ID 反事实证伪与 9 模型白盒隐藏态几何揭示「双侧表征锁死」假说，并提出亚毫秒零训练有限轨道前置复原器与 44 条 Lean 4 形式化定理。",
       "inLanguage": "zh-Hans",
       "dateModified": "2026-12-11",
       "url": "https://ime.zhouyixiaoxiao.com/zh/",
@@ -116,7 +116,7 @@
           "name": "为什么把错位文本拆成单字符或使用无词表的字节级模型依然无法解决问题？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "这就是研究所揭示的「双侧表征锁死」：错位一侧把字母锁进错误的 ASCII 二元组合并；而单字符强拆一侧则拆毁了现代大模型赖以提取词义的多字符子词组合嵌入（将正常原生母语拆成单字符反令准确率暴跌 -21.5 个百分点）。即使在无固定词表的字节潜变量模型 Bolmo-1B 上，错位句与原句的深层表征配对检索率 Retrieval@1 也仅有 10.0%。"
+            "text": "这就是研究所揭示的「双侧表征锁死」：错位一侧把字母锁进错误的 ASCII 二元组合并；而单字符切分一侧则拆毁了现代大模型赖以提取词义的多字符子词组合嵌入（在完全干净的原生母语上改喂不插空格的单字符 Token-ID，即令 Qwen3.5-2B 暴跌 -19.0 个百分点；插空格更令 Qwen4-35B 暴跌 -21.5 个百分点）。即使在无固定词表的字节潜变量模型 Bolmo-1B 上，错位句与原句的深层表征配对检索率 Retrieval@1 也仅有 10.0%。"
           }
         },
         {
@@ -124,7 +124,7 @@
           "name": "亚毫秒有限轨道前置复原是如何在保证零误伤的前提下实现跨数量级性能反超的？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "由于操作系统物理键位总数仅几十种，前置复原器在进入分词器前并行评估候选逆映射轨道的字符三元语法似然比与文字脚本一致性，并对超短输入做会话级多轮池化。单核 CPU 中位耗时仅 3.3 微秒（不足 1 毫秒），在 142,438 段自然语料与 30,000 条代码负样本上保持 0 误改，使 0.8B/2B/4B 轻量模型准确率（40.42%–56.25%）反超裸跑错位文本的 35B 旗舰（25.42%），并将 BGE-M3 多语言检索 Recall@10 从 4.02% 恢复至 94.56%。"
+            "text": "由于操作系统物理键位总数仅几十种，前置复原器在隔离代码/URL/JSON 保护槽位后，在候选逆映射轨道上并行对比 24 语种竞争拉丁词典与目标词频 Zipf 覆盖度及脚本一致性，并对超短输入做请求级多字段池化。单核 CPU 中位耗时仅 8.9 微秒（不足 1 毫秒），在 142,438 段自然语料与 30,000 条短轮负样本上保持 0 误改，使 0.8B/2B/4B 轻量模型准确率（40.42%–56.25%）反超裸跑错位文本的 35B 旗舰（25.42%），将首日 GPT-6.3 Astra 恢复至 88.8%–100.0%，并将 BGE-M3 多语言检索 Recall@10 从 4.02% 恢复至 94.56%。"
           }
         }
       ]
@@ -431,7 +431,7 @@
         <p class="ic-stat">67.08× / 61.2%</p>
         <h3 class="ic-title">靠思维链暴力拼字母，还会触发密文封禁</h3>
         <p class="ic-body">
-          开启长链推理（<code>C4</code>）确实能把模型变成一台慢速手工破译机，平均追回 <strong>+15.8 pp</strong>，但代价是输出 Token 几何平均暴涨 <strong>67.08 倍</strong>（开源推理模型在 4K–8K 上限处 <code>95%–100%</code> 耗尽截断）。更意想不到的是，2026 年末顶级闭源旗舰会把正常错位输入当成「密文越狱攻击」，触发高达 <strong>27.1%</strong>（<code>Claude Opus 5.5</code>）至 <strong>61.2%</strong>（<code>Gemini 4 Carbon High</code>）的拒答或安全拦截。
+          开启长链推理（<code>C4</code>）确实能把模型变成一台慢速手工破译机，平均追回 <strong>+15.8 pp</strong>，但代价是输出 Token 几何平均暴涨 <strong>67.08 倍</strong>（开源推理模型在 4K–8K 上限处 <code>95%–100%</code> 耗尽截断）。在 <code>7</code> 款 2026 年 12 月闭源旗舰（<code>9,454</code> 次零兜底调用，含发布首日 <code>GPT-6.3 Astra</code> <code>1,984</code> 次实测：<code>none</code> 从 <code>90.0%</code> 跌至 <code>38.8% / 26.2%</code>，<code>high</code> 随机键表 <strong>85.4%</strong> 撞上 16K 上限）中，前沿安全护栏还会将正常错位输入误判为「密文越狱攻击」，触发 <strong>27.1%</strong>（<code>Claude Opus 5.5</code>）至 <strong>61.2%</strong>（<code>Gemini 4 Carbon High</code>）拒答或安全拦截。
         </p>
       </article>
     </div>
@@ -486,19 +486,19 @@
     <div class="cards-2">
       <article class="info-card">
         <p class="ic-kicker">锁死的第一侧 · 错误的贪心合并</p>
-        <p class="ic-stat">r = -0.70 / -0.67</p>
-        <h3 class="ic-title">连续同源跨度坍缩，连纯英文平移一格也暴跌 60 分</h3>
+        <p class="ic-stat">r = -0.72 / -0.69</p>
+        <h3 class="ic-title">20 张物理键表跨度坍缩与非拉丁高原，纯英文平移一格暴跌 60 分</h3>
         <p class="ic-body">
-          当外文或平移后的英文落入美式键盘，子词分词器会按英文高频二元组把原本属于同一词根的字母贪心切成碎块，词元数量膨胀 <code>1.59–2.18</code> 倍。在 <code>26</code> 组严格双射语种上，<strong>连续跨度存活率（Span Survival）</strong>与准确率跌幅在两套完全独立的模型词表主干上均呈极强负相关（<code>Qwen4-35B-A3B</code>：<code>90.8% → 45.7%</code>，<i>r</i> = −0.70，<i>p</i><sub>perm</sub> = 0.0001；<code>DeepSeek-V4-Pro-9B</code>：<code>86.7% → 30.8%</code>，<i>r</i> = −0.67，<i>p</i><sub>perm</sub> = 0.0002）。最具说服力的是<strong>英语双手右移一键</strong>：输入输出全是 ASCII 拉丁字母，却同样从 <code>98.0%</code> 跌至 <code>38.0%</code>（DeepSeek 跌至 <code>18.0%</code>）。
+          当外文或平移后的英文落入美式键盘，子词分词器按英文高频二元组把原本属于同一词根的字母贪心切成碎块，词元数量膨胀 <code>1.59–2.18</code> 倍。在 <code>26</code> 组字母域双射语种对嵌套的 <code>20</code> 张独立物理 XKB 键表上，<strong>连续跨度存活率</strong>将子词保留/音译对齐布局与 <code>15</code> 张非拉丁键表的 <code>34–64 pp</code> 崩塌高原清晰分离（<code>Qwen4-35B-A3B</code>：<code>90.8% → 45.7%</code>，<i>r</i><sub>20</sub> = −0.72，<i>r</i><sub>26</sub> = −0.70；<code>DeepSeek-V4-Pro-9B</code>：<code>86.7% → 30.8%</code>，<i>r</i><sub>20</sub> = −0.69；高原内部 <i>r</i> = −0.07）。纯拉丁内部的<strong>英语双手右移一键</strong>同样从 <code>98.0%</code> 跌至 <code>38.0%</code>（DeepSeek 跌至 <code>18.0%</code>）。
         </p>
       </article>
 
       <article class="info-card">
-        <p class="ic-kicker">锁死的第二侧 · 不可拆解的子词语义组合</p>
-        <p class="ic-stat">-4.0 pp / -21.5 pp</p>
-        <h3 class="ic-title">关掉 BPE 合并反倒更糟，连无词表字节模型也仅 10% 对齐</h3>
+        <p class="ic-kicker">锁死的第二侧 · 2×2 保字符串单字符对照</p>
+        <p class="ic-stat">-0.5 pp / -19.0 pp</p>
+        <h3 class="ic-title">无空格单字符 ID 同样重创干净母语，无词表字节模型仅 10% 对齐</h3>
         <p class="ic-body">
-          我们预设了「恢复 40% 损失即支持纯分词假说」的证伪门槛。结果：在冻结模型上<strong>直接馈入单字符 Token-ID</strong>（不插空格、仅消除错误合并），<code>Qwen3.5-2B</code> 不升反降 <strong>−4.0 pp</strong>（<i>p</i> = 0.24）；在字符间插空格强拆，更让正常<strong>原生母语文本</strong>在 <code>Qwen4-35B</code> 上直接崩塌 <strong>−21.5 pp</strong>（<i>p</i> = 4.2 × 10<sup>−9</sup>）。白盒句子表征检索更表明，连<strong>完全摒弃固定子词表、直接读取 UTF-8 字节流的 <code>Bolmo-1B</code></strong>，错位句与原句的深层表征配对率 <code>Retrieval@1</code> 也只有 <strong>10.0%</strong>——因为现代语言模型的词义理解建立在多字符子词（或动态字节块）的组合嵌入之上，退回单字符等于拆毁了它自己的语义底座。
+          我们预设了「恢复 40% 损失即支持纯分词假说」的证伪门槛。结果：在冻结 <code>Qwen3.5-2B</code>（<code>N=200</code>）上馈入<strong>不插任何空格的保字符串单字符 Token-ID</strong>（<code>decode(ids)==text</code>），错位文本仅变动 <strong>−0.5 pp</strong>（<code>26.0% → 25.5%</code>，<i>p</i> = 0.87），而在<strong>完全干净的原生母语文本</strong>上直接暴跌 <strong>−19.0 pp</strong>（<code>58.5% → 39.5%</code>，McNemar <i>p</i> = 4.1 × 10<sup>−5</sup>；字符插空格更令原生母语在 <code>Qwen4-35B</code> 上暴跌 <strong>−21.5 pp</strong>）。白盒检索更表明，连完全无固定子词表的字节潜变量模型 <code>Bolmo-1B</code>，错位句深层配对率 <code>Retrieval@1</code> 也仅有 <strong>10.0%</strong>。
         </p>
       </article>
     </div>
@@ -533,7 +533,7 @@
     </div>
 
     <p>
-      在词表与分词器之前，我们设计了一层<strong>零训练、纯 CPU 耗时不足 1 毫秒</strong>（中位延迟 <code>3.3 微秒</code>，P99 <code>0.738 毫秒</code>）的<strong>有限轨道典范化前置复原器</strong>：对每一段输入，同时在操作系统物理键位群的候选逆映射轨道 <code>{π<sup>−1</sup>(y)}</code> 上评估字符三元语法对数似然比与文字脚本一致性门控；遇到只有 1–3 个词的超短对话输入，则利用同一用户会话内的多轮似然证据池化做联合判决——对正常母语、代码、网址与双语混杂文本严格保持原样不动，只把确认错位的片段在进入分词器前无损还原回母语词根。
+      在安全审核、词表与分词器之前，我们设计了一层<strong>零训练、纯 CPU 耗时不足 1 毫秒</strong>（单串中位延迟 <code>8.9 微秒</code>，P99 <code>0.738 毫秒</code>）的<strong>有限轨道典范化前置复原器</strong>（<code>layout-orbit</code>）：先通过结构保护槽位隔离代码块、URL、路径、标识符与非自然语言 JSON 键值，再在候选逆映射轨道 <code>{π<sup>−1</sup>(y)}</code> 上并行对比 24 语种竞争拉丁词典与目标词频 Zipf 覆盖度及文字脚本一致性；遇到只有 1–3 个词的超短对话输入，则利用同一请求内的多字段池化（配合每字段英语否决门控）做联合判决——对正常母语、代码、网址与双语混杂文本严格保持原样不动，只把确认错位的片段无损还原回母语词根。
     </p>
 
     <div class="cards-3">
@@ -558,9 +558,9 @@
       <article class="info-card">
         <p class="ic-kicker">检索、专业考题与 211 万轮实测</p>
         <p class="ic-stat">45 / 45 (100%)</p>
-        <h3 class="ic-title">真实世界自然发生，3.79 秒收回成本</h3>
+        <h3 class="ic-title">零人工接触对话普查，3.79 秒用户返工平衡点</h3>
         <p class="ic-body">
-          前置复原让多语言稠密检索 <code>BGE-M3</code> <code>Recall@10</code> 从 <strong>4.02% 跃升至 94.56%</strong>，并在六种非拉丁文字的多学科专业考试集（<code>3,072</code> 次零兜底调用）上直接拉平原生考分。扫描 WildChat 与 Chatbot Arena 共 <strong>211 万轮真实用户对话</strong>，检出的跨键盘错位样本经人工逐条盲审达 <strong>45 / 45（100.0%）</strong>精确率；按线上真实发生率与省下的长链推理开销折算，整套前置检测累计运行 <strong>3.79 秒</strong>即可收回全部算力成本。
+          前置复原让多语言稠密检索 <code>BGE-M3</code> <code>Recall@10</code> 从 <strong>4.02% 跃升至 94.56%</strong>，并在六语种专业考试集 <code>KeyShift-2026</code>（<code>3,744</code> 次零兜底调用，含首日 <code>GPT-6.3 Astra</code>）上恢复至原生考分附近。流式扫描 WildChat 与 LMSYS Arena 共 <strong>211 万轮真实对话</strong>（全程内存内三路自动化核验、零人工接触原始日志与 PII），检出 XKB 错位条件验证精确率达 <strong>45 / 45（100.0%）</strong>（WildChat 检出率 <code>0.22/10k</code>）；交互时间模型给出用户手工返工盈亏平衡点仅 <strong>3.79 秒</strong>。
         </p>
       </article>
     </div>
@@ -573,7 +573,7 @@
         </div>
         <div class="seggroup js-only" role="group" aria-label="图 3 视图切换">
           <button type="button" class="seg" data-fig3="pareto" aria-pressed="true">0.8B–35B 帕累托反转</button>
-          <button type="button" class="seg" data-fig3="exam" aria-pressed="false">六语种专业考试（3,072 次）</button>
+          <button type="button" class="seg" data-fig3="exam" aria-pressed="false">六语种专业考试（3,744 次）</button>
           <button type="button" class="seg" data-fig3="rag" aria-pressed="false">多语言稠密检索（RAG）</button>
         </div>
       </div>
@@ -590,35 +590,35 @@
       <p class="sec-kicker"><span class="sec-num">肆</span> <span>第四幕 · 机器形式化定理与方法边界</span></p>
       <h2 id="scope-h">把可逆与不可逆的边界，<span class="nw">用机器证明钉死</span></h2>
       <p class="lede">
-        为了确保「何时唯一可解、何时多轮收敛、何时存在任何算法都跨不过去的信息论高墙」在数学上严丝合缝，项目将信道代数与统计判决理论部分全部写进了交互式定理证明器 <code>Lean 4</code>（<code>v4.37.0-rc2</code>），完成了 <code>852</code> 行、<code>42</code> 条核心定理（共 <code>60</code> 个形式化声明）的<strong>零未证假设（<code>0 sorry</code>）</strong>机器校验。
+        为了确保每一条信道不变量、多重假设检验边界、贪心子词跨界反例与复原守恒律在数学上严丝合缝，项目将全部五大数学组件写进交互式定理证明器 <code>Lean 4</code>（<code>v4.37.0-rc2</code> + <code>Mathlib4</code>），完成了 <code>905</code> 行、<code>44</code> 条核心定理与 <code>21</code> 个定义（共 <code>65</code> 个形式化声明）的<strong>零未证假设（<code>0 sorry</code>）</strong>机器校验。
       </p>
     </div>
 
     <div class="lean-grid" aria-label="Lean 4 机器校验的五大定理模块">
       <div class="lean-pill">
-        <span class="lp-n">模块 I · 8 条定理</span>
-        <h3 class="lp-t">双射信道与零条件熵</h3>
-        <p class="lp-d">有限物理键位双射的左逆唯一性、香农互信息守恒及无损轨道等价类划分。</p>
+        <span class="lp-n">LosslessBijection · 8 定理</span>
+        <h3 class="lp-t">字母域双射与香农熵守恒</h3>
+        <p class="lp-d">规整目标字母域双射往返恒等、域外透传不变、离散香农熵守恒及唯一可译性不变。</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">模块 II · 7 条定理</span>
-        <h3 class="lp-t">分段切换可辨识性</h3>
-        <p class="lp-d">同一句内中途切换键盘布局时，滑动窗口轨道分离度与切点唯一恢复条件。</p>
+        <span class="lp-n">LossyHomophone · 7 定理</span>
+        <h3 class="lp-t">均匀同音纤维 1/m 上界与 C5</h3>
+        <p class="lp-d">确定性与随机化解码器的 <code>1/m</code> 上界，以及均匀同音纤维先验下的贝叶斯弃权严格占优。</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">模块 III · 12 条定理</span>
-        <h3 class="lp-t">会话级似然池化收敛</h3>
-        <p class="lp-d">超短对话输入下多轮对数似然比累加的单调集中不等式与误报上界控制。</p>
+        <span class="lp-n">EstimandAndInference · 12 定理</span>
+        <h3 class="lp-t">符号翻转、Holm、IUT 与 TOST</h3>
+        <p class="lp-d">分层估计量 <code>θ(x,z)</code> 望远镜可加性、<code>2<sup>M</sup></code> 聚类符号对合翻转，及任意相关下 FWER/IUT/TOST 上界。</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">模块 IV · 8 条定理</span>
-        <h3 class="lp-t">有损同音 Fano 下界</h3>
-        <p class="lp-d">对 <i>m</i> 词同音纤维（如无声调拼音），证明任何解码器的贝叶斯风险不低于 <code>1 − 1/m</code>。</p>
+        <span class="lp-n">SubwordNonEquivariance · 8 定理</span>
+        <h3 class="lp-t">贪心子词非等变与门禁代数</h3>
+        <p class="lp-d">单字符原子词表普遍等变性、多字符子词跨界合并 4 字符构造反例与反事实门禁等价式。</p>
       </div>
       <div class="lean-pill">
-        <span class="lp-n">模块 V · 7 条定理</span>
-        <h3 class="lp-t">安全预算与盈亏平衡</h3>
-        <p class="lp-d">零误伤弃权门控下的期望推理 Token 节省率与线上盈亏平衡时间解析解。</p>
+        <span class="lp-n">LayoutOrbitAndEconomics · 9 定理</span>
+        <h3 class="lp-t">槽位保护、池化可加性与 ROG</h3>
+        <p class="lp-d">保护槽位零误改、条件独立多字段对数似然比可加性、单轨道与平均 <code>OCS=1/ROG=0</code> 及返工盈亏平衡。</p>
       </div>
     </div>
 
@@ -658,27 +658,27 @@
           </tr>
           <tr>
             <td data-label="研究模块">跨语种分词与双侧表征锁死</td>
-            <td data-label="覆盖对象">16 种现代分词器 × 29 语言双主干 + 反事实强拆 + 9 白盒模型</td>
-            <td class="n" data-label="实测规模">5,800+ 次 &amp; 9 模型</td>
-            <td data-label="核心结论">跨度存活率 <i>r</i> = −0.70 / −0.67；强拆母语反跌 <code>-21.5 pp</code>；<code>Bolmo-1B</code> 错位仅 <code>10.0%</code></td>
+            <td data-label="覆盖对象">16 种现代分词器 × 29 语言（20 物理键表）+ 2×2 单字符 ID + 9 白盒模型</td>
+            <td class="n" data-label="实测规模">6,000+ 次 &amp; 9 模型</td>
+            <td data-label="核心结论">独立键表 <i>r</i><sub>20</sub> = −0.72 / −0.69；原生单字符 ID <code>-19.0 pp</code>；<code>Bolmo-1B</code> <code>10.0%</code></td>
           </tr>
           <tr>
-            <td data-label="研究模块">2026 开源模型尺度与闭源旗舰</td>
-            <td data-label="覆盖对象">15 个开源模型（0.8B–35B）+ 6 个年末闭源旗舰（严格零兜底）</td>
-            <td class="n" data-label="实测规模">11,500+ 次调用</td>
-            <td data-label="核心结论"><code>0.8B/2B/4B</code> 前置复原反超裸 <code>35B</code>；消除闭源旗舰 <code>27.1%–61.2%</code> 密文误拦</td>
+            <td data-label="研究模块">2026 开源尺度与 7 款闭源旗舰</td>
+            <td data-label="覆盖对象">15 个开源模型（0.8B–35B）+ 7 个 12 月闭源旗舰（含首日 GPT-6.3 Astra）</td>
+            <td class="n" data-label="实测规模">13,500+ 次调用</td>
+            <td data-label="核心结论"><code>0.8B/2B/4B</code> 复原反超裸 <code>35B</code>；<code>GPT-6.3</code> 复原 <code>88.8%–100%</code>；消除密文误拦</td>
           </tr>
           <tr>
-            <td data-label="研究模块">六语种专业考试与稠密检索</td>
+            <td data-label="研究模块">KeyShift-2026 考试与稠密检索</td>
             <td data-label="覆盖对象">Global-MMLU-Lite + INCLUDE-base-44（6 文字）与 BGE-M3 检索</td>
-            <td class="n" data-label="实测规模">3,072 次 &amp; 3,087 查询</td>
-            <td data-label="核心结论">专业考试盲复原检出 <code>97.5%</code> 追平原生；<code>BGE-M3</code> <code>Recall@10</code> <code>4.02% → 94.56%</code></td>
+            <td class="n" data-label="实测规模">3,744 次 &amp; 1,400 查询</td>
+            <td data-label="核心结论">专业考试盲复原检出 <code>97.5%</code> 恢复近原生；<code>BGE-M3</code> <code>Recall@10</code> <code>4.02% → 94.56%</code></td>
           </tr>
           <tr>
             <td data-label="研究模块">安全护栏、真实对话与形式化证明</td>
             <td data-label="覆盖对象">17.2 万负样本压力测试 + 211 万轮真实对话普查 + Lean 4 证明</td>
-            <td class="n" data-label="实测规模">2.11M 轮 &amp; 42 定理</td>
-            <td data-label="核心结论"><code>0/142,438</code> 与 <code>0/30,000</code> 零误改；真实错位核验 <code>45/45 (100%)</code>；<code>0 sorry</code></td>
+            <td class="n" data-label="实测规模">2.11M 轮 &amp; 44 定理</td>
+            <td data-label="核心结论"><code>0/142,438</code> 与 <code>0/30,000</code> 零误改；零人工接触 XKB 核验 <code>45/45 (100%)</code>；<code>0 sorry</code></td>
           </tr>
         </tbody>
       </table>
@@ -697,11 +697,11 @@
       </details>
       <details class="faq-item">
         <summary>为什么把错位文本拆成单字符，或者换用无词表的字节级模型依然无法解决？</summary>
-        <p>这就是研究所揭示的<strong>「双侧表征锁死」</strong>：错位一侧把字母锁进错误的 ASCII 二元组合并；而单字符强拆一侧则拆毁了现代大模型赖以提取词义的多字符子词组合嵌入（将正常原生母语拆成单字符反令准确率暴跌 <strong>−21.5 个百分点</strong>）。即使在无固定词表的字节潜变量模型 <code>Bolmo-1B</code> 上，错位句与原句的深层表征配对检索率 <code>Retrieval@1</code> 也仅有 <strong>10.0%</strong>。</p>
+        <p>这就是研究所揭示的<strong>「双侧表征锁死」</strong>：错位一侧把字母锁进错误的 ASCII 二元组合并；而单字符切分一侧则拆毁了现代大模型赖以提取词义的多字符子词组合嵌入（在完全干净的原生母语上改喂不插空格的单字符 Token-ID，即令 <code>Qwen3.5-2B</code> 暴跌 <strong>−19.0 个百分点</strong>；插空格更令 <code>Qwen4-35B</code> 暴跌 <strong>−21.5 个百分点</strong>）。即使在无固定词表的字节潜变量模型 <code>Bolmo-1B</code> 上，错位句与原句的深层表征配对检索率 <code>Retrieval@1</code> 也仅有 <strong>10.0%</strong>。</p>
       </details>
       <details class="faq-item">
         <summary>亚毫秒有限轨道前置复原是如何做到「零误伤」并让 0.8B 小模型反超 35B 大模型的？</summary>
-        <p>由于操作系统物理键位总数仅几十种，前置复原器在进入分词器前并行评估候选逆映射轨道的字符三元语法似然比与文字脚本一致性，并对超短输入做会话级多轮池化。单核 CPU 中位耗时仅 <strong>3.3 微秒</strong>（不足 1 毫秒），在 <code>142,438</code> 段自然语料与 <code>30,000</code> 条代码负样本上保持 <strong>0 误改</strong>，使 <code>0.8B / 2B / 4B</code> 轻量模型准确率（<code>40.42%–56.25%</code>）反超裸跑错位文本的 <code>35B</code> 旗舰（<code>25.42%</code>），并将 <code>BGE-M3</code> 多语言检索 <code>Recall@10</code> 从 <code>4.02%</code> 恢复至 <strong>94.56%</strong>。</p>
+        <p>由于操作系统物理键位总数仅几十种，前置复原器在隔离代码/URL/JSON 保护槽位后，在候选逆映射轨道上并行对比 24 语种竞争拉丁词典与目标词频 Zipf 覆盖度及文字脚本一致性，并对超短输入做请求级多字段池化。单核 CPU 中位耗时仅 <strong>8.9 微秒</strong>（不足 1 毫秒），在 <code>142,438</code> 段自然语料与 <code>30,000</code> 条短轮负样本上保持 <strong>0 误改</strong>，使 <code>0.8B / 2B / 4B</code> 轻量模型准确率（<code>40.42%–56.25%</code>）反超裸跑错位文本的 <code>35B</code> 旗舰（<code>25.42%</code>），将首日 <code>GPT-6.3 Astra</code> 恢复至 <code>88.8%–100.0%</code>，并将 <code>BGE-M3</code> 多语言检索 <code>Recall@10</code> 从 <code>4.02%</code> 恢复至 <strong>94.56%</strong>。</p>
       </details>
     </div>
   </div>

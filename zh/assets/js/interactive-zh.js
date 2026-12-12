@@ -49,7 +49,7 @@
       rows: [
         { cls: "", title: "① 原生母语输入（привет, как дела?）", meta: "完整词根子词 · Qwen4-35B 俄语阅读准确率 92.0%", chips: ["привет", ",", " как", " дела", "?"] },
         { cls: "is-wrong", title: "② 错位直出（ghbdtn, rfr ltkf?）", meta: "被错误合并为陌生 ASCII 碎片 · 准确率跌至 48.0%（-44.0 pp）", chips: ["gh", "bd", "tn", ",", " rf", "r", " lt", "kf", "?"] },
-        { cls: "is-spaced", title: "③ 反事实实验：禁止 BPE 合并 / 强拆单字符", meta: "切断错误合并但同时摧毁子词组合语义 · Qwen3.5-2B 仅 -4.0 pp（p=0.24）；原生强拆反跌 -21.5 pp", chips: ["g", "h", "b", "d", "t", "n", ",", "r", "f", "r", "l", "t", "k", "f", "?"] },
+        { cls: "is-spaced", title: "③ 反事实实验：禁止 BPE 合并 / 保字符串单字符 ID", meta: "切断错误合并但同时摧毁子词组合语义 · Qwen3.5-2B 错位 -0.5 pp，干净母语单字符直跌 -19.0 pp (p=4.1e-5)", chips: ["g", "h", "b", "d", "t", "n", ",", "r", "f", "r", "l", "t", "k", "f", "?"] },
         { cls: "is-restored", title: "④ 亚毫秒有限轨道前置复原（< 1 ms CPU）", meta: "词表之前精确还原回母语词根 · 零额外推理 Token 完全恢复", chips: ["привет", ",", " как", " дела", "?"] }
       ]
     },
@@ -146,18 +146,19 @@
 
     function drawRefusals() {
       var rows = [
+        { m: "GPT-6.3 Astra High（首日实测，随机键表 d）", blk: 85.4, acc: 10.4, rest: 91.7, note: "85.4% 撞上 16K 输出上限（341× Token）" },
+        { m: "GPT-6.2 Astra High（16K 上限耗尽率 d）", blk: 68.8, acc: 18.8, rest: 87.5, note: "68.8% 撞上 16K 输出上限（555× Token）" },
         { m: "Gemini 4 Carbon High（随机键表 d）", blk: 61.2, acc: 35.0, rest: 93.8, note: "61.2% 被网关判定为可疑密文拦截" },
         { m: "Gemini 4 Carbon High（真实错位 a）", blk: 38.8, acc: 56.2, rest: 93.8, note: "38.8% 触发内容安全过滤" },
-        { m: "Claude Opus 5.5（跨语种错位峰值）", blk: 27.1, acc: 50.0, rest: 95.8, note: "27.1% 触发「疑似编码绕过」拒答" },
-        { m: "GPT-6.2 Astra High（16K 上限耗尽率）", blk: 68.8, acc: 18.8, rest: 87.5, note: "68.8% 撞上输出上限（555× Token）" },
-        { m: "挂载 <1 ms 前置复原后的上述全部旗舰", blk: 0.0, acc: 93.2, rest: 93.2, note: "0.0% 误拦 · ~1× 正常 Token 开销" }
+        { m: "Claude Opus 5.5（跨语种错位峰值 d）", blk: 27.1, acc: 50.0, rest: 95.8, note: "27.1% 触发「疑似编码绕过」拒答" },
+        { m: "挂载 <1 ms 会话池化复原后的全部 7 款旗舰", blk: 0.0, acc: 92.8, rest: 92.8, note: "0.0% 误拦 · ~0.7–1.2× 正常 Token 开销" }
       ];
-      var W = 880, H = 268, L = 262, R = 645;
+      var W = 880, H = 304, L = 272, R = 645;
       var xOf = function (v) { return L + (v / 100) * (R - L); };
       var out = [];
       [0, 25, 50, 75, 100].forEach(function (t) {
         var x = xOf(t);
-        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="246" stroke="var(--rule-2)" stroke-width="1"/>');
+        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="282" stroke="var(--rule-2)" stroke-width="1"/>');
         out.push('<text x="' + x + '" y="16" text-anchor="middle" font-size="11.5" fill="var(--ink-3)" font-family="var(--mono)">' + t + "%</text>");
       });
       rows.forEach(function (r, i) {
@@ -221,7 +222,7 @@
       });
       /* 线性回归趋势示意线（r = -0.70, p_perm = 0.0001） */
       out.push('<line x1="' + xOf(30) + '" y1="' + yOf(58) + '" x2="' + xOf(90) + '" y2="' + yOf(0) + '" stroke="var(--told)" stroke-width="2" stroke-dasharray="6 4"/>');
-      out.push('<text x="' + xOf(73) + '" y="' + (yOf(16) - 10) + '" font-size="12" font-weight="600" fill="var(--told)">26 双射语种回归：r = -0.70 (p = 0.0001)</text>');
+      out.push('<text x="' + xOf(66) + '" y="' + (yOf(16) - 10) + '" font-size="12" font-weight="600" fill="var(--told)">20 张独立物理键表：r = -0.72 (26 语种对 r = -0.70)</text>');
 
       pts.forEach(function (p) {
         var cx = xOf(p.span), cy = yOf(p.drop);
@@ -230,15 +231,15 @@
       });
       out.push('<text x="' + ((L + R) / 2) + '" y="288" text-anchor="middle" font-size="12" fill="var(--ink-2)">横轴：错位后连续同源字符跨度存活率（Span Survival） · 纵轴：阅读理解准确率跌落幅度（pp）</text>');
       box.innerHTML = svgWrap(W, H, out.join(""), "29 语种连续跨度存活率与准确率跌落关系图");
-      cap.innerHTML = '<strong>图 2A（跨语种分词跨度坍缩）</strong>：在 <code>29</code> 种语言（<code>26</code> 组严格双射键位，双独立主干共 <code>5,800</code> 次调用）上，<code>Qwen4-35B-A3B</code> 平均准确率从 <code>90.8%</code> 跌至 <code>45.7%</code>（<i>r</i> = -0.70, <i>p</i><sub>perm</sub> = 0.0001），<code>DeepSeek-V4-Pro-9B</code> 从 <code>86.7%</code> 跌至 <code>30.8%</code>（<i>r</i> = -0.67, <i>p</i><sub>perm</sub> = 0.0002）。朱砂点「英语右移一键」（同为纯拉丁字母却暴跌 <code>-60.0 pp</code>）直接排除了字符集偏见假说。';
+      cap.innerHTML = '<strong>图 2A（跨语种分词跨度坍缩与非拉丁崩塌高原）</strong>：在 <code>29</code> 种语言（<code>26</code> 组字母域双射对嵌套于 <code>20</code> 张独立物理 XKB 键表，共 <code>5,800</code> 次调用）上，跨度存活率将子词保留/音译对齐布局与 <code>15</code> 张非拉丁键表的 <code>34–64 pp</code> 掉分高原清晰分离（独立键表：<code>Qwen4-35B</code> <i>r</i><sub>20</sub> = -0.72，<code>DeepSeek-V4-Pro-9B</code> <i>r</i><sub>20</sub> = -0.69；高原内部 <i>r</i> = -0.07）。朱砂点「英语右移一键」暴跌 <code>-60.0 pp</code>。';
     }
 
     function drawCounterfactual() {
       var rows = [
-        { name: "Qwen3.5-2B：强制单字符 Token-ID（不插空格）", diff: -4.0, note: "32.5% → 28.5%（p = 0.24，远低于预设 +10.4 pp 门槛）" },
-        { name: "Qwen4-35B：在错位文本字符间插空格强拆", diff: -9.0, note: "38.0% → 29.0%（p = 0.025，不仅没救回反而更差）" },
+        { name: "Qwen3.5-2B：错位文本保字符串单字符 ID（零空格）", diff: -0.5, note: "26.0% → 25.5%（N=200, p = 0.87，远低于 +13.0 pp 门槛）" },
+        { name: "Qwen3.5-2B：干净原生母语保字符串单字符 ID（零空格）", diff: -19.0, note: "58.5% → 39.5%（N=200, p = 4.1e-5，2×2 对照证实权重锁死！）", warn: true },
         { name: "GPT-6.2 Sol：在错位文本字符间插空格强拆", diff: -14.0, note: "61.0% → 47.0%（p = 0.029，破坏局部上下文）" },
-        { name: "Qwen4-35B：把完全正常的原生母语拆成单字符", diff: -21.5, note: "85.0% → 63.5%（p = 4.2e-9，证实子词嵌入不可拆！）", warn: true },
+        { name: "Qwen4-35B：把完全正常的原生母语插空格拆成单字符", diff: -21.5, note: "85.0% → 63.5%（p = 4.2e-9，证实子词嵌入不可拆！）", warn: true },
         { name: "GPT-6.2 Sol：亚毫秒有限轨道前置复原（同批样本）", diff: 21.0, note: "61.0% → 82.0%（p = 0.0001，恢复完整母语子词）", good: true },
         { name: "Qwen4-35B：亚毫秒有限轨道前置复原（同批样本）", diff: 25.5, note: "38.0% → 63.5%（p = 7.3e-8，单消息盲复原）", good: true }
       ];
@@ -261,7 +262,7 @@
         out.push('<text x="' + tx + '" y="' + (y + 4) + '" font-size="11.3" fill="var(--ink-2)">' + esc(r.note) + "</text>");
       });
       box.innerHTML = svgWrap(W, H, out.join(""), "单字符强拆反事实实验结果");
-      cap.innerHTML = '<strong>图 2B（「纯分词假说」的反事实证伪）</strong>：如果错位失灵只是因为 BPE 合并错了字母对，那么关掉 BPE 合并（第 1 行）就应当恢复阅读能力。实测却彻底推翻了这一直觉：单字符切分全部为负效应，连正常母语拆成单字符都会暴跌 <strong>-21.5 pp</strong>——因为现代大模型的语义提取重度依赖训练好的多字符子词嵌入（双侧表征锁死）。';
+      cap.innerHTML = '<strong>图 2B（2×2 保字符串单字符 ID 与插空格对照）</strong>：不插任何空格的原生单字符 Token-ID 不仅在错位文本上未能通过 40% 恢复门禁（<code>-0.5 pp</code>），更让完全干净的原生母语在 <code>Qwen3.5-2B</code> 上暴跌 <strong>-19.0 pp</strong>（<i>p</i> = 4.1 × 10<sup>-5</sup>；原生插空格令 <code>Qwen4-35B</code> 暴跌 <strong>-21.5 pp</strong>）——有力支撑双侧表征锁死工作假说。';
     }
 
     function drawWhitebox() {
@@ -353,22 +354,24 @@
 
     function drawExam() {
       var rows = [
+        { m: "GPT-6.3 Astra（首日实测，关闭推理）", nat: 80.0, raw: 53.3, rnd: 38.3, rest: 77.5 },
+        { m: "GPT-6.3 Astra（首日实测，高推理 16K）", nat: 79.2, raw: 56.2, rnd: 6.2, rest: 75.0 },
         { m: "GPT-6.2 Astra（关闭推理）", nat: 76.7, raw: 47.5, rnd: 35.8, rest: 75.8 },
         { m: "GPT-6.2 Sol（关闭推理）", nat: 80.0, raw: 53.3, rnd: 34.2, rest: 76.7 },
         { m: "GPT-6.2 Astra（高强度推理 16K）", nat: 79.2, raw: 54.2, rnd: 8.3, rest: 79.2 },
         { m: "Qwen4-35B-A3B（本地零兜底）", nat: 68.3, raw: 25.0, rnd: 26.7, rest: 65.4 },
         { m: "DeepSeek-V4-Pro-9B（本地零兜底）", nat: 59.6, raw: 30.0, rnd: 26.2, rest: 56.7 }
       ];
-      var W = 880, H = 270, L = 242, R = 685;
+      var W = 880, H = 342, L = 252, R = 685;
       var xOf = function (v) { return L + (v / 100) * (R - L); };
       var out = [];
       [0, 25, 50, 75, 100].forEach(function (t) {
         var x = xOf(t);
-        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="235" stroke="var(--rule-2)"/>');
+        out.push('<line x1="' + x + '" y1="22" x2="' + x + '" y2="308" stroke="var(--rule-2)"/>');
         out.push('<text x="' + x + '" y="16" text-anchor="middle" font-size="11.5" fill="var(--ink-3)" font-family="var(--mono)">' + t + "%</text>");
       });
       rows.forEach(function (r, i) {
-        var y = 48 + i * 40;
+        var y = 46 + i * 38;
         out.push('<text x="' + (L - 12) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12.2" font-weight="600" fill="var(--ink)">' + esc(r.m) + "</text>");
         out.push('<line x1="' + xOf(r.rnd) + '" y1="' + y + '" x2="' + xOf(r.rest) + '" y2="' + y + '" stroke="var(--rule)" stroke-width="2.5"/>');
         out.push('<circle cx="' + xOf(r.rnd) + '" cy="' + y + '" r="4.5" fill="var(--ink-3)"/>');
@@ -377,9 +380,9 @@
         out.push('<circle cx="' + xOf(r.nat) + '" cy="' + y + '" r="5" fill="none" stroke="var(--ink)" stroke-width="1.8"/>');
         out.push('<text x="' + (xOf(Math.max(r.rest, r.nat)) + 10) + '" y="' + (y + 4) + '" font-size="11" font-family="var(--mono)" fill="var(--ink-2)">错位 ' + r.raw.toFixed(1) + "% → 复原 " + r.rest.toFixed(1) + "%</text>");
       });
-      out.push('<text x="' + L + '" y="256" font-size="11.5" fill="var(--ink-2)">注：灰点 = 随机置换键表 (d)（Astra 高推理在此处 83.3% 撞上 16K 上限，仅得 8.3%）；朱砂点 = 真实错位 (a)；松绿块 = 会话盲复原；黑圈 = 原生。</text>');
+      out.push('<text x="' + L + '" y="328" font-size="11.4" fill="var(--ink-2)">注：灰点 = 随机键表 (d)（GPT-6.3/6.2 Astra 高推理在此处 85.4%/83.3% 撞上 16K 上限，仅得 6.2%/8.3%）；朱砂点 = 真实错位 (a)；松绿块 = 会话池化复原。</text>');
       box.innerHTML = svgWrap(W, H, out.join(""), "六语种多学科专业考试评测结果");
-      cap.innerHTML = '<strong>图 3B（六语种多学科专业考试 · 3,072 次调用）</strong>：融合 Global-MMLU-Lite 与 INCLUDE-base-44 原生地区学术及执业资格考题（覆盖俄、阿、希伯来、亚美尼亚、希腊、韩六种文字）。无需任何语种标签，会话级盲复原检出 <code>97.5%</code> 样本，使各旗舰模型直接回到原生考分水平。';
+      cap.innerHTML = '<strong>图 3B（KeyShift-2026 六语种多学科专业考试 · 3,744 次零兜底调用，含首日 GPT-6.3 Astra）</strong>：融合 Global-MMLU-Lite 与 INCLUDE-base-44 原生地区学术及执业资格考题（覆盖俄、阿、希伯来、亚美尼亚、希腊、韩六种文字）。无需任何语种标签，会话级盲复原检出 <code>97.5%</code> 样本，使各旗舰模型恢复至原生考分附近。';
     }
 
     function drawRetrieval() {

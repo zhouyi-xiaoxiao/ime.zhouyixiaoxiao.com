@@ -11,19 +11,21 @@
   },
   "urls": {
     "canonical_zh": "https://ime.zhouyixiaoxiao.com/zh/",
-    "pilot_en": "https://ime.zhouyixiaoxiao.com/",
+    "canonical_en": "https://ime.zhouyixiaoxiao.com/",
+    "pilot_en": "https://ime.zhouyixiaoxiao.com/pilot/",
     "llms_txt": "https://ime.zhouyixiaoxiao.com/llms.txt",
     "llms_full_txt": "https://ime.zhouyixiaoxiao.com/llms-full.txt",
     "ukairs_precursor_zh": "https://zhouyixiaoxiao.com/zh/ai/skipping-the-ime/"
   },
   "channels": {
     "lossless_keyboard_mismatch": {
-      "conditional_entropy_bits": 0,
+      "letter_domain_conditional_entropy_bits": 0,
+      "passthrough_collision_rate_pct_range": [0.1, 8.2],
       "example": { "intended": "привет", "typed_on_us_qwerty": "ghbdtn", "layout_pair": "ru>us" },
       "interactive_pairs_in_browser": 70
     },
     "lossy_toneless_romanisation": {
-      "bayes_accuracy_upper_bound": "1 / m",
+      "uniform_fiber_bayes_accuracy_upper_bound": "1 / m",
       "example": { "typed_pinyin": "beizi", "homophones": ["杯子 (bēizi)", "被子 (bèizi)", "辈子 (bèizi)"], "m": 3 }
     }
   },
@@ -38,31 +40,40 @@
     "reasoning_token_geometric_multiplier": 67.08,
     "self_transcription_residual_gap_pp": 44.7,
     "memorised_pairing_interaction_pp": 14.7,
+    "closed_flagships_evaluated": 7,
+    "closed_flagship_zero_fallback_calls": 9454,
+    "day_zero_gpt_6_3_astra_zero_fallback_calls": 1984,
+    "day_zero_gpt_6_3_astra_belebele_none_pct": { "native": 90.0, "real_layout_a": 38.8, "random_map_d": 26.2, "turn_pooled_restored": 88.8 },
+    "day_zero_gpt_6_3_astra_high_16k_cap_hit_random_d_pct": 85.4,
     "frontier_benign_cipher_refusal_or_block_pct_range": [27.1, 61.2],
     "tokenizers_evaluated": 16,
     "belebele_languages_evaluated": 29,
     "bijective_pairs_evaluated": 26,
-    "span_survival_correlation_r": { "Qwen4-35B-A3B": -0.70, "DeepSeek-V4-Pro-9B": -0.67 },
+    "distinct_physical_xkb_maps_evaluated": 20,
+    "span_survival_correlation_r_26_pairs": { "Qwen4-35B-A3B": -0.70, "DeepSeek-V4-Pro-9B": -0.67 },
+    "span_survival_correlation_r_20_unique_maps": { "Qwen4-35B-A3B": -0.72, "DeepSeek-V4-Pro-9B": -0.69 },
+    "non_latin_non_phonetic_15_maps_plateau": { "drop_range_pp": [34, 64], "within_cluster_r": -0.07 },
     "english_one_key_shift_drop": { "from_pct": 98.0, "to_pct": 38.0, "drop_pp": -60.0 },
-    "counterfactual_single_char_id_diff_pp": -4.0,
+    "counterfactual_qwen35_2b_2x2_char_id_n200": { "wrong_layout_diff_pp": -0.5, "native_char_id_diff_pp": -19.0 },
     "counterfactual_native_char_spaced_diff_pp": -21.5,
     "whitebox_models_evaluated": 9,
     "whitebox_retrieval_at_1_pct": { "wrong_layout_range": [3.8, 13.8], "bolmo_1b_byte_latent_wrong": 10.0, "restored_range": [96.9, 100.0] },
     "dense_retrieval_bge_m3_recall10_pct": { "native": 96.83, "wrong_layout": 4.02, "restored": 94.56 },
     "frontend_restoration": {
-      "median_latency_us": 3.3,
+      "median_latency_us": 8.9,
       "p99_latency_ms": 0.738,
-      "false_positives_natural": "0 / 142,438",
-      "false_positives_code_and_adversarial": "0 / 30,000",
+      "false_positives_clean_suite": "0 / 142,438",
+      "false_positives_short_turn_negatives": "0 / 30,000",
       "false_positives_mixed_companion": "0 / 10,008",
+      "short_turn_single_field_recall_pct": 62.9,
       "short_turn_pooled_recall_pct": 91.2,
       "one_word_turn_pooled_recall_pct": 90.4,
-      "pareto_inversion": { "Qwen3.5-0.8B_restored_pct": 40.42, "Qwen3.5-2B_restored_pct": 49.17, "Qwen3.5-4B_restored_pct": 56.25, "Qwen4-35B-A3B_raw_wrong_pct": 25.42 }
+      "pareto_inversion": { "Qwen3.5-0.8B_restored_pct": 40.42, "Qwen3.5-2B_restored_pct": 49.17, "Qwen3.5-4B_restored_pct": 56.25, "Qwen4-35B-A3B_raw_wrong_pct": 25.42, "Qwen4-35B-A3B_single_field_pct": 61.25, "Qwen4-35B-A3B_turn_pooled_pct": 85.00 }
     },
-    "six_script_professional_exams_calls": 3072,
+    "six_script_professional_exams_calls": 3744,
     "real_world_chat_census_turns": 2114128,
-    "real_world_xkb_manual_precision": "45 / 45 (100.0%)",
-    "compute_breakeven_seconds": 3.79,
-    "lean4_formalization": { "version": "v4.37.0-rc2", "theorems": 42, "declarations": 60, "lines": 852, "sorry_count": 0 }
+    "real_world_xkb_automated_validation_precision": "45 / 45 (100.0%)",
+    "user_repair_breakeven_seconds": 3.79,
+    "lean4_formalization": { "version": "v4.37.0-rc2", "theorems": 44, "definitions": 21, "declarations": 65, "lines": 905, "sorry_count": 0 }
   }
 }
