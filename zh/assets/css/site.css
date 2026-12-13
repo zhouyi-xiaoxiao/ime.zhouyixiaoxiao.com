@@ -176,10 +176,14 @@ h3 { font-size: var(--fs-lg); margin-top: 1.5em; margin-bottom: 0.45em; }
   color: var(--ink-2); white-space: nowrap;
 }
 .nav a:hover { color: var(--ink); text-decoration: underline; }
-.nav-l { display: inline; }
+.nav-s { display: none !important; }
+.nav-l { display: inline !important; }
+.nav { overflow-x: auto; overscroll-behavior-inline: contain; }
 @media (min-width: 560px) {
   .nav-s { display: none; }
-  .nav-l { display: inline; }
+  .nav-s { display: none !important; }
+.nav-l { display: inline !important; }
+.nav { overflow-x: auto; overscroll-behavior-inline: contain; }
   .nav a { font-size: 0.86rem; padding: 12px 7px; }
 }
 
