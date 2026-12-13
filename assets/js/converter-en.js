@@ -384,7 +384,7 @@
           '<span class="ka' + (dA ? " dead" : "") + '"' + langAttrs(la) + ">" + esc(a) + "</span>" +
           '<span class="ki' + (dI ? " dead" : "") + '"' + langAttrs(li) + ">" + esc(m) + "</span>";
         b.setAttribute("data-code", k.code);
-        b.setAttribute("aria-label", keyLabel(k, p, lvl, a, m, dA, dI));
+        b.setAttribute("title", keyLabel(k, p, lvl, a, m, dA, dI));
         b.addEventListener("click", function () {
           rove(b);
           if (isSpace) { insertAtCursor(" "); return; }

@@ -34,6 +34,7 @@
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --serif: "Newsreader", "Charter", "Iowan Old Style", Georgia, "Noto Serif SC", serif;
   --cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --fs-0: 0.875rem;     /* 14 */
@@ -129,6 +130,11 @@ p { margin: 0.6em 0; max-width: 66ch; }
   .nav { justify-content: flex-end; }
   .nav a { font-size: var(--fs-1); padding: 14px 8px; }
 }
+
+/* Full navigation labels stay available on narrow screens; the bar scrolls horizontally. */
+.nav-s { display: none !important; }
+.nav-l { display: inline !important; }
+.nav { overflow-x: auto; overscroll-behavior-inline: contain; }
 
 /* ---------------------------------------------------------------- shared controls */
 .seg {
@@ -865,3 +871,13 @@ span.rs-more-note:not(:first-child)::before { content: ", "; }
 .rs-all-on .rs-when-all { display: inline; }
 .rs-all-on .rs-when-new { display: none; }
 .rs-refused { margin: 4px 0 0; }
+
+/* Classical scholarly reading rhythm and formula-chip stability. */
+body { font-family: var(--serif); font-size: 1.125rem; line-height: 1.65; }
+body p, .hero-sub, .cc-cap, .foot-note { max-width: 66ch; }
+code, .mono, .mid, .cc-badge, .nav, .theme-btn, .lang-link, .kicker-pill { font-family: var(--mono); }
+.hero-title, .hero-sub, .kicker, .cc-head, .foot-name { text-wrap: balance; }
+.formula, .cc-badge { white-space: nowrap; display: inline-block; }
+@media (max-width: 559px) { .bar-in { gap: 8px; } .nav { flex-basis: 0; } .nav a { padding-inline: 8px; } }
+
+.provenance { margin: 0 auto; padding: 10px var(--gap) 0; color: var(--ink-2); font: 500 0.78rem/1.4 var(--mono); letter-spacing: 0.02em; }

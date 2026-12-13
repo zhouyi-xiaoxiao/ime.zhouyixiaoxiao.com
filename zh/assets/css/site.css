@@ -27,6 +27,7 @@
   --rest: #166544;
   --rest-bg: rgba(22, 101, 68, 0.08);
   --pale: #e3e0d7;
+  --serif: "Newsreader", "Charter", "Iowan Old Style", Georgia, "Noto Serif SC", serif;
   --cjk: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --serif-cjk: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -91,8 +92,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--cjk);
-  font-size: var(--fs-md);
+  font-family: var(--serif);
+  font-size: 1.125rem;
   line-height: 1.74;
   font-variant-numeric: tabular-nums;
   overflow-wrap: break-word;
@@ -122,7 +123,7 @@ code, .mono { font-family: var(--mono); font-size: 0.91em; }
 .small { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.6; }
 .lede { font-size: var(--fs-md); color: var(--ink-2); max-width: 66ch; line-height: 1.76; }
 p { margin: 0.65em 0; max-width: 68ch; }
-h1, h2, h3, h4 { margin: 0; line-height: 1.26; letter-spacing: -0.01em; font-weight: 700; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.26; letter-spacing: -0.01em; font-weight: 600; text-wrap: balance; }
 h2 { font-size: clamp(1.55rem, 2.5vw + 0.8rem, var(--fs-2xl)); }
 h3 { font-size: var(--fs-lg); margin-top: 1.5em; margin-bottom: 0.45em; }
 
@@ -175,7 +176,7 @@ h3 { font-size: var(--fs-lg); margin-top: 1.5em; margin-bottom: 0.45em; }
   color: var(--ink-2); white-space: nowrap;
 }
 .nav a:hover { color: var(--ink); text-decoration: underline; }
-.nav-l { display: none; }
+.nav-l { display: inline; }
 @media (min-width: 560px) {
   .nav-s { display: none; }
   .nav-l { display: inline; }
@@ -275,18 +276,18 @@ select {
   background: var(--card); border: 1px solid var(--rule); border-radius: 7px;
   padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
 }
-.contrast-card.is-lossless { border-top: 3px solid var(--typed); }
-.contrast-card.is-lossy { border-top: 3px solid var(--ink-3); }
+.contrast-card.is-lossless, .contrast-card.is-lossy { border-top: 2px solid var(--ink); }
 
 .cc-tag {
   font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.04em;
-  color: var(--ink-2); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  color: var(--ink-2); margin: 0 0 6px; display: grid; justify-content: start; align-items: start; gap: 4px; text-wrap: balance;
 }
 .cc-badge {
   font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
-  padding: 1px 7px; border-radius: 3px; background: var(--bg-2); color: var(--ink);
+  display: inline-block; width: max-content; white-space: nowrap;
+  padding: 2px 7px; border-radius: 3px; background: var(--bg-2); color: var(--ink);
 }
-.cc-head { font-size: 1.22rem; font-weight: 700; margin: 0 0 14px; line-height: 1.35; }
+.cc-head { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; margin: 0 0 14px; line-height: 1.35; text-wrap: balance; }
 
 /* 实体双刻键帽 (.cap) */
 .ex-flow {
@@ -624,3 +625,13 @@ output#conv-out.as-typed { color: var(--typed); }
   body { background: #fff; color: #000; font-size: 11pt; }
   .contrast-card, .conv-box, .fig-card, .info-card, .tok-demo { break-inside: avoid; box-shadow: none; }
 }
+
+/* Classical scholarly reading rhythm and formula-chip stability. */
+body { font-family: var(--serif); font-size: 1.125rem; line-height: 1.65; }
+body p, .hero-sub, .cc-cap, .foot-note { max-width: 66ch; }
+code, .mono, .mid, .cc-badge, .nav, .theme-btn, .lang-link, .kicker-pill { font-family: var(--mono); }
+.hero-title, .hero-sub, .kicker, .cc-head, .foot-name { text-wrap: balance; }
+.formula, .cc-badge { white-space: nowrap; display: inline-block; }
+@media (max-width: 559px) { .bar-in { gap: 8px; } .nav { flex-basis: 0; } .nav a { padding-inline: 8px; } }
+
+.provenance { margin: 0 auto; padding: 10px var(--gap) 0; color: var(--ink-2); font: 500 0.78rem/1.4 var(--mono); letter-spacing: 0.02em; }
